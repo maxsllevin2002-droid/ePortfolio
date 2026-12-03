@@ -234,6 +234,32 @@
     }
     .btn-outline:hover { background: rgba(255,255,255,0.2); text-decoration: none; color: #fff; }
 
+    /* Institutional Logos */
+    .logo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    .logo-card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .logo-card img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
     /* Cards & Grids */
     .section-header {
       margin-bottom: 1.5rem;
@@ -315,33 +341,38 @@
       margin-bottom: 0.25rem;
     }
 
+    .work-figure {
+      margin: 1rem 0 1.1rem 0;
+      background: #f8faf8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem;
+      text-align: center;
+    }
+
+    .work-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .work-figure figcaption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
     .figure-slot {
       border: 2px dashed #b9c9be;
       background: #f7faf8;
       border-radius: 8px;
-      padding: 1.5rem;
+      padding: 1.25rem;
       text-align: center;
       color: var(--muted);
       margin: 1rem 0;
       font-size: 0.88rem;
-    }
-
-    .logo-slot-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-      margin-top: 1rem;
-    }
-
-    .logo-placeholder {
-      background: #fff;
-      color: var(--forest-dark);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      padding: 0.55rem 1rem;
-      font-size: 0.82rem;
-      font-weight: 600;
     }
 
     .tag-list {
@@ -469,11 +500,16 @@
           <a class="btn-outline" href="https://eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5" target="_blank" rel="noopener">View EO4GEO Occupational Profile ↗</a>
         </div>
 
-        <!-- MANUAL LOGO HOOK: Replace the placeholder boxes below with your local PNG logos (e.g., <img src="assets/plus-logo.png" alt="PLUS" style="height:44px;">) -->
-        <div class="logo-slot-bar">
-          <div class="logo-placeholder">[Logo Slot: Paris Lodron Universität Salzburg (PLUS)]</div>
-          <div class="logo-placeholder">[Logo Slot: Palacký University Olomouc (UPOL)]</div>
-          <div class="logo-placeholder">[Logo Slot: Copernicus Master in Digital Earth]</div>
+        <div class="logo-bar">
+          <div class="logo-card">
+            <img src="assets/PLUS_logo.png" alt="Paris Lodron Universität Salzburg (PLUS)" />
+          </div>
+          <div class="logo-card">
+            <img src="assets/UPOL_logo.png" alt="Palacký University Olomouc (UPOL)" />
+          </div>
+          <div class="logo-card">
+            <img src="assets/co-funded_eu_logo.png" alt="Co-funded by the European Union" />
+          </div>
         </div>
       </div>
 
@@ -552,16 +588,13 @@
           <strong>Contributing Course:</strong> [Edit: e.g., Spatial Thinking & Modelling / Big Data Concepts]
         </div>
         <p>
-          <!-- EDIT HERE: Replace with a short description of your Semester 1 lab/project and how the lectures contributed -->
           During the first semester at Z_GIS, coursework in spatial simulation (GAMA/GAML), object-based image analysis (GEOBIA), and Earth Observation Analysis-Ready Data (ARD) expanded my workflow from static desktop cartography to reproducible, dynamic spatial modeling.
         </p>
-        <!-- MANUAL IMAGE HOOK: Replace this box with a screenshot from your Semester 1 lab -->
         <div class="figure-slot">
           [Optional Screenshot Slot: Add an exported map, GAMA simulation view, or workflow diagram from your WS 2026/27 coursework]
         </div>
         <div class="reflection-box">
           <strong>Critical Reflection:</strong>
-          <!-- EDIT HERE: Add your personal reflection on what worked, challenges faced, and what you learned -->
           Transitioning between agent-based modeling logic and remote sensing processing pipelines required careful attention to spatial scale, temporal resolution, and parameterization. Documenting code and intermediate outputs systematically proved essential for debugging and validating model behavior.
         </div>
       </article>
@@ -589,10 +622,10 @@
           <strong>Date:</strong> 2025  | 
           <strong>Data Sources:</strong> 17 Pluviometric Weather Stations; Esri World Imagery (ESRI, 2025)
         </div>
-        <!-- MANUAL IMAGE HOOK: Replace with your Image 1 PNG -->
-        <div class="figure-slot">
-          [Manual Image Slot 1: Insert <code>assets/map1-kriging.png</code> — Ordinary Kriging Annual Rainfall Map across the Pindaré River Basin]
-        </div>
+        <figure class="work-figure">
+          <img src="assets/ordinary_kriging.png" alt="Ordinary Kriging Annual Accumulated Rainfall Interpolation across the Pindaré River Basin" />
+          <figcaption>Figure 1: Mean annual accumulated rainfall (mm) across the Pindaré River Basin interpolated via Ordinary Kriging from 17 pluviometric stations.</figcaption>
+        </figure>
         <p>
           Generated using Ordinary Kriging, a geostatistical interpolation method that estimates values at unsampled locations via a weighted average of surrounding observations. By compiling mean annual accumulated rainfall from 17 pluviometric stations across the Pindaré River Basin (ranging from 945 mm in the south to 2,106 mm in the northeast), this surface provided a key climatic conditioning layer for railway slope stability modeling.
         </p>
@@ -607,10 +640,10 @@
           <strong>Author:</strong> Silva, F. P., Levin, M., et al.  | 
           <strong>Published:</strong> XV Simpósio Nacional de Geomorfologia (SINAGEO, 2025)
         </div>
-        <!-- MANUAL IMAGE HOOK: Replace with your Image 2 PNG -->
-        <div class="figure-slot">
-          [Manual Image Slot 2: Insert <code>assets/map2-twi.png</code> — Topographic Wetness Index (TWI) corridor map with enlarged inset frames i, ii, and iii]
-        </div>
+        <figure class="work-figure">
+          <img src="assets/TWI.png" alt="Topographic Wetness Index (TWI) spatial distribution along a 41 km section of the Carajás Railway" />
+          <figcaption>Figure 2: Spatial distribution of TWI along the Carajás Railway corridor with enlarged inset frames (i, ii, iii) highlighting high soil saturation zones.</figcaption>
+        </figure>
         <p>
           Derived from slope, flow direction, and flow accumulation calculated from an ALOS PALSAR Digital Elevation Model (12.5 m resolution), this map visualizes surface soil saturation potential along 41 km of the Carajás Railway. Enlarged inset frames (i, ii, and iii) highlight critical sectors (sections 10, 3, and 1) where TWI exceeds 20 near the Pindaré River channel, confirming a strong negative correlation (<em>r</em> = −0.87) between distance to the river and maximum TWI.
         </p>
@@ -629,10 +662,6 @@
           <strong>Date:</strong> 2025  | 
           <strong>Sensor:</strong> CBERS-4A (Green & NIR Bands)
         </div>
-        <!-- MANUAL IMAGE HOOK: Replace with your Images 3 & 4 PNG -->
-        <div class="figure-slot">
-          [Manual Image Slot 3: Insert <code>assets/map3-ndwi.png</code> — NDWI spatial distribution and comparative bar chart of total area vs. landslide area]
-        </div>
         <p>
           Calculated from CBERS-4A Green and Near-Infrared bands using Raster Calculator, the NDWI layer was cross-tabulated against mapped landslide polygons along the 41 km railway corridor. While the corridor is predominantly dry overall, wetter zones with higher NDWI values proved disproportionately critical—accounting for <strong>45.5% of the total landslide area</strong> despite representing only <strong>9% of the study area</strong>.
         </p>
@@ -647,10 +676,10 @@
           <strong>Author:</strong> Silva, F. P., Levin, M., Fiscina, L. F. G., Vitelli, G., & Futai, M. M.  | 
           <strong>Published:</strong> IX Conferência Brasileira sobre Estabilidade de Encostas (COBRAE, 2025)
         </div>
-        <!-- MANUAL IMAGE HOOK: Replace with your Image 5 PNG -->
-        <div class="figure-slot">
-          [Manual Image Slot 4: Insert <code>assets/map4-rf-susceptibility.png</code> — Final Landslide Susceptibility Map & Sankey/ROC Validation]
-        </div>
+        <figure class="work-figure">
+          <img src="assets/susceptibility_map.png" alt="Random Forest Landslide Susceptibility Map along the Carajás Railway" />
+          <figcaption>Figure 3: Landslide susceptibility zonation along the Carajás Railway corridor derived from Random Forest modelling (ROC AUC = 0.94).</figcaption>
+        </figure>
         <p>
           Integrating 12 morphometric, hydrological, geological, and environmental predictors (screened via Variance Inflation Factor, VIF < 5) and trained on 7,500 positive and 10,000 negative spatially stratified samples in R (1,000 trees, 5-fold cross-validation), the Random Forest model achieved an <strong>ROC AUC of 0.94</strong>. The resulting susceptibility zonation captures <strong>88.1% of observed landslides</strong> within the "Very High" (18.2%) and "Extreme" (69.9%) classes, pinpointing priority embankment segments for geotechnical monitoring.
         </p>
@@ -775,11 +804,16 @@
 
   <footer>
     <div class="footer-inner">
-      <!-- MANUAL LOGO HOOK: Replace these three boxes with your PNG files (e.g., <img src="assets/eu-logo.png" alt="Co-funded by the EU" style="height:44px;">) -->
       <div class="footer-logos">
-        <div class="logo-placeholder">[Logo Slot: Co-funded by the European Union]</div>
-        <div class="logo-placeholder">[Logo Slot: Paris Lodron Universität Salzburg (PLUS)]</div>
-        <div class="logo-placeholder">[Logo Slot: Palacký University Olomouc (UPOL)]</div>
+        <div class="logo-card">
+          <img src="assets/co-funded_eu_logo.png" alt="Co-funded by the European Union" />
+        </div>
+        <div class="logo-card">
+          <img src="assets/PLUS_logo.png" alt="Paris Lodron Universität Salzburg (PLUS)" />
+        </div>
+        <div class="logo-card">
+          <img src="assets/UPOL_logo.png" alt="Palacký University Olomouc (UPOL)" />
+        </div>
       </div>
 
       <div class="footer-disclaimer">
