@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Max Levin | Copernicus Master in Digital Earth ePortfolio</title>
+  <style>
+    :root {
+      --forest-dark: #183629;
+      --forest-mid: #254e3c;
+      --sage: #3d7a5e;
+      --sage-light: #e6efe9;
+      --ochre: #b8863b;
+      --ochre-light: #f8f1e5;
+      --bg: #f4f6f2;
+      --surface: #ffffff;
+      --text: #1e2923;
+      --muted: #52635a;
+      --border: #d7e0d8;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(24, 54, 41, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a { color: var(--forest-mid); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; color: var(--forest-dark); }
+
+    /* Top Navigation */
+    header {
+      background: var(--forest-dark);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #b7d1c3;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #e2ede7;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--forest-mid);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 110%;
+      background: var(--surface);
+      min-width: 245px;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(24, 54, 41, 0.18);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      z-index: 1001;
+    }
+
+    .dropdown.open .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 0.7rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      display: block;
+      border-bottom: 1px solid #eef2ee;
+      transition: background 0.15s;
+    }
+
+    .dropdown-item:last-child { border-bottom: none; }
+    .dropdown-item:hover {
+      background: var(--sage-light);
+      color: var(--forest-dark);
+      font-weight: 600;
+    }
+
+    /* Main Content Layout */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+      color: #fff;
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(184, 134, 59, 0.25);
+      border: 1px solid var(--ochre);
+      color: #f6dfb8;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      color: #dcebe3;
+      max-width: 780px;
+      font-size: 1.02rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--ochre);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #a3742f; text-decoration: none; color: #fff; }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.2); text-decoration: none; color: #fff; }
+
+    /* Cards & Grids */
+    .section-header {
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      color: var(--forest-dark);
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .card h3 {
+      color: var(--forest-dark);
+      margin-bottom: 0.65rem;
+      font-size: 1.2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--sage-light);
+      color: var(--forest-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    .badge-ochre {
+      background: var(--ochre-light);
+      color: #7c561d;
+    }
+
+    .meta-bar {
+      background: #f8faf8;
+      border-left: 3px solid var(--sage);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0.85rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .reflection-box {
+      background: var(--ochre-light);
+      border-left: 3px solid var(--ochre);
+      padding: 0.95rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 1rem;
+      font-size: 0.93rem;
+    }
+
+    .reflection-box strong {
+      color: #704c16;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .figure-slot {
+      border: 2px dashed #b9c9be;
+      background: #f7faf8;
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      margin: 1rem 0;
+      font-size: 0.88rem;
+    }
+
+    .logo-slot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .logo-placeholder {
+      background: #fff;
+      color: var(--forest-dark);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      background: var(--sage-light);
+      color: var(--forest-mid);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+    ul.clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Sequential Flow Buttons */
+    .flow-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .flow-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--forest-dark);
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .flow-btn:hover { background: var(--sage-light); }
+
+    /* Footer */
+    footer {
+      background: var(--forest-dark);
+      color: #d3e3da;
+      margin-top: 3rem;
+      padding: 2rem 1.5rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .footer-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-disclaimer {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 1rem;
+      line-height: 1.6;
+    }
+
+    .footer-disclaimer a { color: #f6dfb8; }
+
+    @media (max-width: 680px) {
+      .hero { padding: 1.6rem; }
+      .hero h1 { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-title">Max Levin</span>
+        <span class="brand-sub">Copernicus Master in Digital Earth • GeoVisualisation Track</span>
+      </div>
+
+      <nav>
+        <button class="nav-btn active" data-target="home">Home</button>
+        <button class="nav-btn" data-target="works">Example of Works</button>
+
+        <div class="dropdown" id="sectionsDropdown">
+          <button class="nav-btn" id="dropdownToggle" type="button">Sections ▾</button>
+          <div class="dropdown-content">
+            <button class="dropdown-item" data-target="home">1. Home & Profile Overview</button>
+            <button class="dropdown-item" data-target="semester1">2. Semester 1 Coursework (PLUS)</button>
+            <button class="dropdown-item" data-target="works">3. Example of Works & Maps</button>
+            <button class="dropdown-item" data-target="roadmap">4. Semesters 2–4 & Master's Thesis</button>
+            <button class="dropdown-item" data-target="cv">5. Curriculum Vitae & Integrity</button>
+            <button class="dropdown-item" data-target="contact">6. Contact</button>
+          </div>
+        </div>
+
+        <button class="nav-btn" data-target="contact">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HOME ==================== -->
+    <section id="home" class="page-section active">
+      <div class="hero">
+        <span class="hero-tag">Erasmus Mundus Joint Master (EMJM) • GeoVisualisation & Geocommunication</span>
+        <h1>Max Levin</h1>
+        <p>
+          Geographer and Geospatial & Earth Observation Analyst specializing in environmental hazards, spatial modeling, and geovisualization. Currently pursuing the <strong>Copernicus Master in Digital Earth</strong> at Paris Lodron Universität Salzburg (PLUS) and Palacký University Olomouc (UPOL).
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" data-target="works">Explore Example of Works</button>
+          <a class="btn-outline" href="https://eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5" target="_blank" rel="noopener">View EO4GEO Occupational Profile ↗</a>
+        </div>
+
+        <!-- MANUAL LOGO HOOK: Replace the placeholder boxes below with your local PNG logos (e.g., <img src="assets/plus-logo.png" alt="PLUS" style="height:44px;">) -->
+        <div class="logo-slot-bar">
+          <div class="logo-placeholder">[Logo Slot: Paris Lodron Universität Salzburg (PLUS)]</div>
+          <div class="logo-placeholder">[Logo Slot: Palacký University Olomouc (UPOL)]</div>
+          <div class="logo-placeholder">[Logo Slot: Copernicus Master in Digital Earth]</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">Academic & Professional Profile</span>
+          <h3>About Me</h3>
+          <p>
+            I hold a Bachelor's degree in Geography from the <strong>University of São Paulo (USP)</strong>, including an undergraduate exchange year in Earth System modeling at the <strong>University of Bristol (UK)</strong>. Prior to beginning my MSc studies in Austria, I worked for 18 months as an undergraduate researcher at the <strong>GeoInfra USP Geotechnical Laboratory</strong>, applying GIS, orbital rainfall datasets, and machine learning to model landslide susceptibility along critical railway infrastructure in the Brazilian Amazon.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Earth Observation</span>
+            <span class="tag">GIS & Spatial Modelling</span>
+            <span class="tag">Geohazards</span>
+            <span class="tag">Cartography & Geovisualization</span>
+            <span class="tag">Spatial Statistics</span>
+            <span class="tag">EQF Level 6 (MSc in Progress)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-ochre">Programme Mobility</span>
+          <h3>GeoVisualisation Track Trajectory</h3>
+          <ul class="clean-list">
+            <li><strong>Semester 1 (WS 2026/27) — Salzburg, Austria:</strong> Core foundations in Digital Earth, Earth Observation, Big Data, Spatial Thinking & Modelling, and Geoinformatics at <em>Paris Lodron Universität Salzburg (Z_GIS)</em>.</li>
+            <li><strong>Semester 2 (SS 2027) — Olomouc, Czechia:</strong> Specialization in GeoVisualisation, Cartography, and Geocommunication at <em>Palacký University Olomouc</em>.</li>
+            <li><strong>Semester 3 & 4 (2027/28):</strong> Advanced specialization electives, internship/work placement, and Master's Thesis research.</li>
+          </ul>
+          <p style="margin-top: 0.9rem;">
+            <strong>EO4GEO Competency Link:</strong><br />
+            <a href="https://eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5" target="_blank" rel="noopener">eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="flow-nav">
+        <span></span>
+        <button class="flow-btn" data-target="semester1">Next: Semester 1 Coursework →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SEMESTER 1 COURSEWORK ==================== -->
+    <section id="semester1" class="page-section">
+      <div class="section-header">
+        <h2>Semester 1 Coursework & Reflections (PLUS Salzburg)</h2>
+        <p>Winter Semester 2026/27 • Department of Geoinformatics – Z_GIS • Artifacts, Contributing Courses, and Critical Reflections</p>
+      </div>
+
+      <!-- ARTIFACT 1 -->
+      <article class="card">
+        <span class="badge">Course: Career Development & ePortfolio (UE 651.012) • WS 2026/27</span>
+        <h3>Artifact 1: EO4GEO Geospatial & Earth Observation Occupational Profile</h3>
+        <div class="meta-bar">
+          <strong>Title:</strong> Geospatial & Earth Observation Analyst, specializing in Environmental Hazards (EQF 6)  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> November 2026  | 
+          <strong>Link:</strong> <a href="https://eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5" target="_blank" rel="noopener">EO4GEO Profile Tool</a>
+        </div>
+        <p>
+          Developed using the official EO4GEO Body of Knowledge (BoK) Occupational Profile Tool and aligned with ESCO descriptors, this profile maps my current competencies across Cartography & Visualization (39%), Analytical Methods (17%), Platforms & Digital Imagery (17%), Geospatial Data, and Geocomputation.
+        </p>
+        <div class="reflection-box">
+          <strong>Critical Reflection:</strong>
+          Structuring my background into standardized EO4GEO BoK concepts highlighted a clear bridge between my previous geotechnical GIS work in Brazil and my current MSc focus on geovisualization. Translating practical skills into formal learning outcomes also clarified where I want to deepen my technical toolkit during Semester 1 and 2—particularly in automated web-mapping pipelines and multi-dimensional EO data cubes.
+        </div>
+      </article>
+
+      <!-- ARTIFACT 2 (TEMPLATE FOR YOUR LABS/COURSES) -->
+      <article class="card">
+        <span class="badge">Course: Spatial Thinking & Modelling / Digital Earth Modules • WS 2026/27</span>
+        <h3>Artifact 2: Spatial Simulation & Earth Observation Lab Work</h3>
+        <div class="meta-bar">
+          <strong>Title:</strong> [Edit: Add Specific Lab / Project Title]  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> December 2026  | 
+          <strong>Contributing Course:</strong> [Edit: e.g., Spatial Thinking & Modelling / Big Data Concepts]
+        </div>
+        <p>
+          <!-- EDIT HERE: Replace with a short description of your Semester 1 lab/project and how the lectures contributed -->
+          During the first semester at Z_GIS, coursework in spatial simulation (GAMA/GAML), object-based image analysis (GEOBIA), and Earth Observation Analysis-Ready Data (ARD) expanded my workflow from static desktop cartography to reproducible, dynamic spatial modeling.
+        </p>
+        <!-- MANUAL IMAGE HOOK: Replace this box with a screenshot from your Semester 1 lab -->
+        <div class="figure-slot">
+          [Optional Screenshot Slot: Add an exported map, GAMA simulation view, or workflow diagram from your WS 2026/27 coursework]
+        </div>
+        <div class="reflection-box">
+          <strong>Critical Reflection:</strong>
+          <!-- EDIT HERE: Add your personal reflection on what worked, challenges faced, and what you learned -->
+          Transitioning between agent-based modeling logic and remote sensing processing pipelines required careful attention to spatial scale, temporal resolution, and parameterization. Documenting code and intermediate outputs systematically proved essential for debugging and validating model behavior.
+        </div>
+      </article>
+
+      <div class="flow-nav">
+        <button class="flow-btn" data-target="home">← Previous: Home</button>
+        <button class="flow-btn" data-target="works">Next: Example of Works →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. EXAMPLE OF WORKS ==================== -->
+    <section id="works" class="page-section">
+      <div class="section-header">
+        <h2>Example of Works: Geovisualization & Hazard Modelling</h2>
+        <p>Selected maps, spatial indices, and machine learning outputs assessing landslide susceptibility along the Carajás Iron Railway (Pindaré River Basin, Maranhão, Brazil) — GeoInfra USP.</p>
+      </div>
+
+      <!-- WORK 1: ORDINARY KRIGING -->
+      <article class="card">
+        <span class="badge">Geostatistics & Climatology • ArcGIS Pro</span>
+        <h3>1. Ordinary Kriging Annual Accumulated Rainfall Interpolation</h3>
+        <div class="meta-bar">
+          <strong>Title:</strong> Interpolação Ordinary Kriging Acumulado Anual (Pindaré River Basin)  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> 2025  | 
+          <strong>Data Sources:</strong> 17 Pluviometric Weather Stations; Esri World Imagery (ESRI, 2025)
+        </div>
+        <!-- MANUAL IMAGE HOOK: Replace with your Image 1 PNG -->
+        <div class="figure-slot">
+          [Manual Image Slot 1: Insert <code>assets/map1-kriging.png</code> — Ordinary Kriging Annual Rainfall Map across the Pindaré River Basin]
+        </div>
+        <p>
+          Generated using Ordinary Kriging, a geostatistical interpolation method that estimates values at unsampled locations via a weighted average of surrounding observations. By compiling mean annual accumulated rainfall from 17 pluviometric stations across the Pindaré River Basin (ranging from 945 mm in the south to 2,106 mm in the northeast), this surface provided a key climatic conditioning layer for railway slope stability modeling.
+        </p>
+      </article>
+
+      <!-- WORK 2: TWI -->
+      <article class="card">
+        <span class="badge">Hydrological Terrain Modelling • ALOS PALSAR DEM (12.5 m)</span>
+        <h3>2. Topographic Wetness Index (TWI) & Channel Proximity Analysis</h3>
+        <div class="meta-bar">
+          <strong>Title:</strong> Spatial Distribution of TWI along a 41 km Section of the Carajás Railway (Buriticupu – Bom Jardim, MA)  | 
+          <strong>Author:</strong> Silva, F. P., Levin, M., et al.  | 
+          <strong>Published:</strong> XV Simpósio Nacional de Geomorfologia (SINAGEO, 2025)
+        </div>
+        <!-- MANUAL IMAGE HOOK: Replace with your Image 2 PNG -->
+        <div class="figure-slot">
+          [Manual Image Slot 2: Insert <code>assets/map2-twi.png</code> — Topographic Wetness Index (TWI) corridor map with enlarged inset frames i, ii, and iii]
+        </div>
+        <p>
+          Derived from slope, flow direction, and flow accumulation calculated from an ALOS PALSAR Digital Elevation Model (12.5 m resolution), this map visualizes surface soil saturation potential along 41 km of the Carajás Railway. Enlarged inset frames (i, ii, and iii) highlight critical sectors (sections 10, 3, and 1) where TWI exceeds 20 near the Pindaré River channel, confirming a strong negative correlation (<em>r</em> = −0.87) between distance to the river and maximum TWI.
+        </p>
+        <p style="margin-top: 0.5rem; font-size: 0.88rem;">
+          <strong>Reference:</strong> Silva, F. P., Levin, M., Fiscina, L. F. G., Almeida, F. S., Zanotti, J. V. B., Vitelli, G., & Futai, M. M. (2025). <em>Análise espacial da influência da proximidade do canal no potencial de saturação superficial ao longo da ferrovia Carajás com aplicação do índice topográfico de umidade (TWI)</em>. Anais do XV SINAGEO, Vol. 1, pp. 1–10. <a href="https://www.editorarealize.com.br/index.php/artigo/visualizar/123410" target="_blank" rel="noopener">View Publication ↗</a>
+        </p>
+      </article>
+
+      <!-- WORK 3: NDWI -->
+      <article class="card">
+        <span class="badge">Optical Remote Sensing • CBERS-4A</span>
+        <h3>3. Normalized Difference Wetness Index (NDWI) & Landslide Area Distribution</h3>
+        <div class="meta-bar">
+          <strong>Title:</strong> NDWI Map and Class Contribution to Total Corridor Area vs. Mapped Landslide Area  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> 2025  | 
+          <strong>Sensor:</strong> CBERS-4A (Green & NIR Bands)
+        </div>
+        <!-- MANUAL IMAGE HOOK: Replace with your Images 3 & 4 PNG -->
+        <div class="figure-slot">
+          [Manual Image Slot 3: Insert <code>assets/map3-ndwi.png</code> — NDWI spatial distribution and comparative bar chart of total area vs. landslide area]
+        </div>
+        <p>
+          Calculated from CBERS-4A Green and Near-Infrared bands using Raster Calculator, the NDWI layer was cross-tabulated against mapped landslide polygons along the 41 km railway corridor. While the corridor is predominantly dry overall, wetter zones with higher NDWI values proved disproportionately critical—accounting for <strong>45.5% of the total landslide area</strong> despite representing only <strong>9% of the study area</strong>.
+        </p>
+      </article>
+
+      <!-- WORK 4: RANDOM FOREST SUSCEPTIBILITY -->
+      <article class="card">
+        <span class="badge badge-ochre">Machine Learning & Geohazard Cartography • R + ArcGIS Pro</span>
+        <h3>4. Random Forest Landslide Susceptibility Mapping & ROC Validation</h3>
+        <div class="meta-bar">
+          <strong>Title:</strong> Landslide Susceptibility Map along the Carajás Railway (km 375–411)  | 
+          <strong>Author:</strong> Silva, F. P., Levin, M., Fiscina, L. F. G., Vitelli, G., & Futai, M. M.  | 
+          <strong>Published:</strong> IX Conferência Brasileira sobre Estabilidade de Encostas (COBRAE, 2025)
+        </div>
+        <!-- MANUAL IMAGE HOOK: Replace with your Image 5 PNG -->
+        <div class="figure-slot">
+          [Manual Image Slot 4: Insert <code>assets/map4-rf-susceptibility.png</code> — Final Landslide Susceptibility Map & Sankey/ROC Validation]
+        </div>
+        <p>
+          Integrating 12 morphometric, hydrological, geological, and environmental predictors (screened via Variance Inflation Factor, VIF < 5) and trained on 7,500 positive and 10,000 negative spatially stratified samples in R (1,000 trees, 5-fold cross-validation), the Random Forest model achieved an <strong>ROC AUC of 0.94</strong>. The resulting susceptibility zonation captures <strong>88.1% of observed landslides</strong> within the "Very High" (18.2%) and "Extreme" (69.9%) classes, pinpointing priority embankment segments for geotechnical monitoring.
+        </p>
+        <p style="margin-top: 0.5rem; font-size: 0.88rem;">
+          <strong>Reference:</strong> Silva, F. P., Levin, M., Fiscina, L. F. G., Vitelli, G., & Futai, M. M. (2025). <em>Modelagem da Suscetibilidade a Movimentos de Massa em Taludes Ferroviários com Random Forest: Uma Abordagem com Índices Morfométricos e Ambientais</em>. Anais da IX COBRAE, ABMS, pp. 1234–1245.
+        </p>
+      </article>
+
+      <div class="flow-nav">
+        <button class="flow-btn" data-target="semester1">← Previous: Semester 1</button>
+        <button class="flow-btn" data-target="roadmap">Next: Semesters 2–4 & Thesis →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ROADMAP & THESIS ==================== -->
+    <section id="roadmap" class="page-section">
+      <div class="section-header">
+        <h2>Semesters 2–4 & Master's Thesis Roadmap</h2>
+        <p>Planned progression across the Copernicus Master in Digital Earth consortium</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">Semester 2 • Spring 2027</span>
+          <h3>Palacký University Olomouc (UPOL)</h3>
+          <p>
+            Focus on the <strong>GeoVisualisation and Geocommunication</strong> specialization track at the Department of Geoinformatics in Olomouc, Czechia—covering advanced thematic cartography, interactive web/3D geovisualization, eye-tracking/usability evaluation, and spatial decision support.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge">Semester 3 • Autumn 2027</span>
+          <h3>Advanced Electives & Blended Intensive Programme</h3>
+          <p>
+            Deepening technical expertise in cloud-native Earth Observation processing, GeoAI, and applied research methodologies alongside an international work placement or summer school.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-ochre">Semester 4 • Spring 2028</span>
+        <h3>Master's Thesis (30 ECTS)</h3>
+        <p>
+          <strong>Tentative Research Direction:</strong> Integrating Earth Observation time series and interactive geovisualization frameworks to communicate environmental hazard dynamics and spatial uncertainty to technical and non-technical decision-makers.
+        </p>
+      </div>
+
+      <div class="flow-nav">
+        <button class="flow-btn" data-target="works">← Previous: Example of Works</button>
+        <button class="flow-btn" data-target="cv">Next: CV & Integrity →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CV & INTEGRITY ==================== -->
+    <section id="cv" class="page-section">
+      <div class="section-header">
+        <h2>Curriculum Vitae & Good Academic Practice</h2>
+        <p>Education, technical competencies, publications, and transparency statement</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Education</h3>
+          <ul class="clean-list">
+            <li><strong>MSc Copernicus Master in Digital Earth (2026–ongoing):</strong> Paris Lodron Universität Salzburg (AT) & Palacký University Olomouc (CZ). Erasmus+ Scholarship holder.</li>
+            <li><strong>BSc in Geography (2022–2026):</strong> University of São Paulo (USP), Brazil.</li>
+            <li><strong>Exchange Programme (2024):</strong> University of Bristol, UK — Earth System & environmental modelling coursework.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Technical & Language Skills</h3>
+          <ul class="clean-list">
+            <li><strong>GIS & Remote Sensing:</strong> ArcGIS Pro, QGIS, Google Earth Engine / Climate Engine, ALOS PALSAR, CBERS-4A, Sentinel-2, CHIRPS.</li>
+            <li><strong>Programming & Modelling:</strong> R (Random Forest, statistical & ROC validation), Python, GAMA/GAML spatial simulation, Git.</li>
+            <li><strong>Languages:</strong> Portuguese (Native), English (Fluent), German (Beginner – A1/A2).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Good Academic Practice & AI Disclosure</h3>
+        <p>
+          In accordance with the <em>CDE ePortfolio Regulations</em> and the University of Salzburg guidelines on good academic practice, all cartographic products, statistical analyses, and written reflections in this portfolio represent my original work, with co-authors and data sources explicitly cited. Generative AI (Google Gemini) was used solely as a coding assistant to scaffold the responsive HTML/CSS layout of this website; all biographical data, project descriptions, maps, and critical reflections were authored and verified by Max Levin.
+        </p>
+      </div>
+
+      <div class="flow-nav">
+        <button class="flow-btn" data-target="roadmap">← Previous: Roadmap</button>
+        <button class="flow-btn" data-target="contact">Next: Contact →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT ==================== -->
+    <section id="contact" class="page-section">
+      <div class="section-header">
+        <h2>Contact & Academic Profiles</h2>
+        <p>Connect regarding Earth Observation, geovisualization projects, or internship opportunities</p>
+      </div>
+
+      <div class="card">
+        <h3>Get in Touch</h3>
+        <p style="margin-bottom: 1rem;">
+          I am currently based in <strong>Salzburg, Austria</strong> (Semester 1) and relocating to <strong>Olomouc, Czechia</strong> in Spring 2027. Feel free to reach out via email or explore my geospatial profiles below:
+        </p>
+        <ul class="clean-list" style="margin-bottom: 1.25rem;">
+          <li><strong>University Email:</strong> <a href="mailto:max.levin@stud.plus.ac.at">max.levin@stud.plus.ac.at</a></li>
+          <li><strong>EO4GEO Occupational Profile:</strong> <a href="https://eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5" target="_blank" rel="noopener">eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5</a></li>
+          <li><strong>Programme Portal:</strong> <a href="https://master-cde.eu" target="_blank" rel="noopener">Copernicus Master in Digital Earth (www.master-cde.eu)</a></li>
+        </ul>
+
+        <button class="btn-primary" type="button" onclick="copyEmail()">Copy Email Address</button>
+        <span id="copyFeedback" style="margin-left: 0.75rem; font-size: 0.88rem; color: var(--forest-mid); font-weight: 600;"></span>
+      </div>
+
+      <div class="flow-nav">
+        <button class="flow-btn" data-target="cv">← Previous: CV & Integrity</button>
+        <button class="flow-btn" data-target="home">Back to Home ↑</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <!-- MANUAL LOGO HOOK: Replace these three boxes with your PNG files (e.g., <img src="assets/eu-logo.png" alt="Co-funded by the EU" style="height:44px;">) -->
+      <div class="footer-logos">
+        <div class="logo-placeholder">[Logo Slot: Co-funded by the European Union]</div>
+        <div class="logo-placeholder">[Logo Slot: Paris Lodron Universität Salzburg (PLUS)]</div>
+        <div class="logo-placeholder">[Logo Slot: Palacký University Olomouc (UPOL)]</div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p>
+          <strong>Co-funded by the European Union.</strong> Erasmus Mundus Joint Master (EMJM) <em>"Copernicus Master in Digital Earth"</em>:
+          <a href="https://www.master-cde.eu" target="_blank" rel="noopener">www.master-cde.eu</a>
+        </p>
+        <p style="margin-top: 0.35rem; font-size: 0.82rem; color: #adc4b8;">
+          Host Consortium Institutions (GeoVisualisation Track): Paris Lodron Universität Salzburg (Department of Geoinformatics – Z_GIS, Austria) & Palacký University Olomouc (Department of Geoinformatics, Czechia). © 2026 Max Levin.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('.page-section');
+    const navButtons = document.querySelectorAll('[data-target]');
+    const dropdown = document.getElementById('sectionsDropdown');
+    const dropdownToggle = document.getElementById('dropdownToggle');
+
+    function showSection(targetId) {
+      sections.forEach(sec => {
+        sec.classList.toggle('active', sec.id === targetId);
+      });
+
+      document.querySelectorAll('.nav-btn[data-target]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === targetId);
+      });
+
+      dropdown.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        showSection(btn.dataset.target);
+      });
+    });
+
+    dropdownToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdown.classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      dropdown.classList.remove('open');
+    });
+
+    function copyEmail() {
+      navigator.clipboard.writeText('max.levin@stud.plus.ac.at').then(() => {
+        const fb = document.getElementById('copyFeedback');
+        fb.textContent = 'Copied max.levin@stud.plus.ac.at!';
+        setTimeout(() => { fb.textContent = ''; }, 3000);
+      });
+    }
+  </script>
+</body>
+</html>
