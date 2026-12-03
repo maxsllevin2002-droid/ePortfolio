@@ -406,17 +406,6 @@
       margin-top: 0.5rem;
     }
 
-    .figure-slot {
-      border: 2px dashed #b9c9be;
-      background: #f7faf8;
-      border-radius: 8px;
-      padding: 1.15rem;
-      text-align: center;
-      color: var(--muted);
-      margin: 1rem 0;
-      font-size: 0.86rem;
-    }
-
     .tag-list {
       display: flex;
       flex-wrap: wrap;
@@ -628,9 +617,8 @@
       <article class="card">
         <div class="badge-row">
           <span class="badge">651.012 Career Development & ePortfolio</span>
-          <span class="badge badge-ochre">BIP.005 Blended Intensive Programme II</span>
         </div>
-        <h3>Artifact 1: EO4GEO Occupational Profile & Professional Positioning</h3>
+        <h3>Artifact 1: EO4GEO Occupational Profile & Competency Alignment</h3>
         <div class="meta-bar">
           <strong>Title:</strong> Geospatial & Earth Observation Analyst, specializing in Environmental Hazards (EQF 6)  | 
           <strong>Author:</strong> Max Levin  | 
@@ -638,11 +626,11 @@
           <strong>Live Profile:</strong> <a href="https://eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5" target="_blank" rel="noopener">EO4GEO Profile Tool ↗</a>
         </div>
         <p>
-          Constructed using the official EO4GEO Body of Knowledge (BoK) Occupational Profile Tool and ESCO taxonomy, this artifact audits my current domain expertise—spanning Cartography & Visualization (39%), Analytical Methods (17%), and Platforms & Digital Imagery (17%)—and connects academic coursework with international collaboration experiences from the <strong>Blended Intensive Programme II (BIP.005)</strong>.
+          Constructed using the official EO4GEO Body of Knowledge (BoK) Occupational Profile Tool and ESCO taxonomy within <strong>Career Development & ePortfolio (651.012)</strong>, this artifact audits my current domain expertise—spanning Cartography & Visualization (39%), Analytical Methods (17%), Platforms & Digital Imagery (17%), Geospatial Data, and Geocomputation—and defines a structured learning trajectory toward the GeoVisualisation track in Semester 2.
         </p>
         <div class="reflection-box">
           <strong>Critical Reflection:</strong>
-          Mapping my prior geotechnical GIS experience in Brazil against European EO4GEO competency standards clarified how my Semester 1 modules at PLUS bridge gaps in big EO data architectures and automated geospatial software workflows ahead of my GeoVisualisation specialization in Olomouc.
+          Mapping my prior geotechnical GIS experience in Brazil against European EO4GEO competency standards clarified how my Semester 1 modules at PLUS bridge gaps in big EO data architectures, formal spatial data modeling, and software development workflows ahead of my GeoVisualisation specialization in Olomouc.
         </div>
       </article>
 
@@ -660,16 +648,15 @@
           <strong>Date:</strong> November–December 2026  | 
           <strong>Tools:</strong> GAMA Platform (GAML), Git
         </div>
+        <figure class="work-figure">
+          <img src="assets/SpatSim_sample.png" alt="GAMA Platform agent-based spatial simulation outputs showing landscape agents and system dynamics" />
+          <figcaption>Figure: Agent-based spatial simulation outputs developed in the GAMA Platform (GAML), modeling spatial interactions, resource dynamics, and emergent system behavior.</figcaption>
+        </figure>
         <p>
           Synthesizing conceptual frameworks from <strong>Spatial Thinking & Modelling (651.011)</strong> and <strong>Systems Thinking in Spatial Representations (651.020)</strong> with hands-on implementation in <strong>Spatial Simulation (856.284)</strong>, I developed and debugged spatial agent-based models (ABMs) in GAML. These models formalize feedback loops, demographic lifecycles, grazing/pasture dynamics, and emergent spatial patterns across heterogeneous landscapes.
         </p>
-        <!-- EDIT HERE: Replace with a screenshot of your GAMA simulation display (e.g., assets/gama_simulation.png) -->
-        <div class="figure-slot">
-          [Optional Screenshot Slot: Insert an exported GAMA Platform simulation view or system diagram from 856.284 / 651.020]
-        </div>
         <div class="reflection-box">
           <strong>Critical Reflection:</strong>
-          <!-- EDIT HERE: Personalize with specific takeaways from your GAMA / Vierkaser / NewSavannah modeling work -->
           Moving from static statistical susceptibility maps to dynamic agent-based systems shifted how I conceptualize space—treating landscapes not merely as raster layers, but as coupled human-environment systems governed by feedback, thresholds, and emergent behavior. Managing model iterations in a structured Git repository also proved vital when debugging agent lifecycle rules.
         </div>
       </article>
@@ -677,28 +664,27 @@
       <!-- ARTIFACT 3 -->
       <article class="card">
         <div class="badge-row">
+          <span class="badge">856.285 Digital Earth: Big Earth Data Concepts</span>
           <span class="badge">856.231 Advanced Remote Sensing</span>
           <span class="badge">856.288 Object-based Image Analysis</span>
-          <span class="badge">856.285 Digital Earth: Big Earth Data Concepts</span>
         </div>
-        <h3>Artifact 3: Multi-Scale Earth Observation, GEOBIA & Analysis-Ready Data Workflows</h3>
+        <h3>Artifact 3: Big Earth Data & Multi-Scale Remote Sensing — Barren Soil Mapping in State Park of Juquery</h3>
         <div class="meta-bar">
-          <strong>Title:</strong> Object-Based Image Analysis (GEOBIA) & Sentinel-2 ARD Spectral Index Pipelines  | 
+          <strong>Title:</strong> Barren Soil & Cerrado Vegetation Analysis in Parque Estadual do Juquery (Brazil)  | 
           <strong>Author:</strong> Max Levin  | 
           <strong>Date:</strong> December 2026  | 
-          <strong>Tools:</strong> eCognition, QGIS, Sentinel-2 L2A / ARD, Spectral Indices (BSI)
+          <strong>Tools:</strong> Sentinel-2 Analysis-Ready Data (ARD), Bare Soil Index (BSI), eCognition (OBIA), QGIS
         </div>
+        <figure class="work-figure">
+          <img src="assets/Barren_soil_map.png" alt="Barren soil map of State Park of Juquery and surrounding Cerrado vegetation derived from Big Earth Data" />
+          <figcaption>Figure: Barren soil mapping across State Park of Juquery and surrounding Cerrado vegetation, produced using Analysis-Ready Earth Observation data for Big Earth Data Concepts (856.285).</figcaption>
+        </figure>
         <p>
-          Combining radiometric and spectral theory from <strong>Advanced Remote Sensing (856.231)</strong>, segmentation rulesets in <strong>Object-based Image Analysis (856.288)</strong>, and data cube architectures from <strong>Digital Earth: Big Earth Data Concepts (856.285)</strong>, this work transitions from pixel-level classification to semantic image objects and scalable Analysis-Ready Data (ARD) workflows (including Sentinel-2 Level-2A processing and Bare Soil Index extraction).
+          Developed for <strong>Digital Earth: Big Earth Data Concepts (856.285)</strong> alongside methodological concepts from <strong>Advanced Remote Sensing (856.231)</strong> and <strong>Object-based Image Analysis (856.288)</strong>, this map delineates exposed barren soil within and around the <strong>State Park of Juquery (Parque Estadual do Juquery)</strong> and its protected <strong>Cerrado</strong> savanna-woodland vegetation. Using Analysis-Ready Data (ARD) workflows and spectral index extraction (Bare Soil Index), the analysis isolates bare ground patches from seasonal Cerrado phenology.
         </p>
-        <!-- EDIT HERE: Replace with a screenshot of your eCognition segmentation or Sentinel-2 output -->
-        <div class="figure-slot">
-          [Optional Screenshot Slot: Insert an eCognition OBIA segmentation map or Sentinel-2 ARD workflow result from 856.288 / 856.285]
-        </div>
         <div class="reflection-box">
           <strong>Critical Reflection:</strong>
-          <!-- EDIT HERE: Personalize with specific reflections on eCognition / GEOBIA or Big Earth Data concepts -->
-          Comparing pixel-based remote sensing (such as my prior CBERS-4A NDWI work) with Geographic Object-Based Image Analysis (GEOBIA) demonstrated how multi-resolution segmentation and topological context reduce salt-and-pepper noise on high-resolution imagery. Understanding ARD standards also clarified how standardized preprocessing enables reproducible continental-scale Earth observation.
+          Working with Analysis-Ready Data (ARD) and spectral indices over a seasonal Cerrado ecosystem highlighted how strongly phenological dryness can mimic exposed soil if radiometric normalization and temporal context are overlooked. Pairing Big Earth Data concepts with Object-Based Image Analysis (GEOBIA) also demonstrated how spatial segmentation complements spectral indices when mapping fragmented conservation boundaries.
         </div>
       </article>
 
@@ -708,20 +694,19 @@
           <span class="badge">856.261 Design of Geospatial Data Models & Services</span>
           <span class="badge">856.252 Practice: Software Development</span>
         </div>
-        <h3>Artifact 4: Spatial Database Architecture & Reproducible Geospatial Software Engineering</h3>
+        <h3>Artifact 4: Geospatial Data Modeling & Practical Software Development Foundations</h3>
         <div class="meta-bar">
-          <strong>Title:</strong> PostgreSQL/PostGIS Spatial Data Modelling & Version-Controlled Python Geoprocessing  | 
+          <strong>Title:</strong> Conceptual Spatial Database & Service Design and Practical Programming Exercises  | 
           <strong>Author:</strong> Max Levin  | 
           <strong>Date:</strong> December 2026  | 
-          <strong>Tools:</strong> PostgreSQL / PostGIS, Python, Git / GitHub
+          <strong>Focus:</strong> Relational & Spatial Data Models, OGC Service Concepts, Python & Git Workflows
         </div>
         <p>
-          Grounded in <strong>Design of Geospatial Data Models and Services (856.261)</strong> and <strong>Practice: Software Development (856.252)</strong>, this artifact focuses on structuring normalized spatial relational schemas in PostgreSQL/PostGIS for web-mapping services alongside modular, version-controlled Python scripts managed via Git.
+          Grounded in <strong>Design of Geospatial Data Models and Services (856.261)</strong> and <strong>Practice: Software Development (856.252)</strong>, this learning stream focuses on understanding how geospatial databases and interoperable web services are structured—from entity-relationship modeling and spatial schemas to standardized data exchange—paired with acquiring practical coding experience in Python and version control with Git.
         </p>
         <div class="reflection-box">
           <strong>Critical Reflection:</strong>
-          <!-- EDIT HERE: Personalize with specific takeaways from your PostGIS or Python software development labs -->
-          Adopting formal relational data modeling and Git version control transformed my coding habits from ad-hoc analysis scripts into maintainable, reusable software components—an essential foundation for building interactive web-mapping applications in Semester 2.
+          Strengthening my conceptual understanding of how spatial data models are organized—alongside building disciplined, hands-on programming habits—bridged a critical gap between running standalone GIS tools and understanding the underlying architecture of spatial databases and software applications.
         </div>
       </article>
 
@@ -884,7 +869,7 @@
           <h3>Technical & Language Skills</h3>
           <ul class="clean-list">
             <li><strong>GIS & Remote Sensing:</strong> ArcGIS Pro, QGIS, eCognition (GEOBIA), Google Earth Engine / Climate Engine, ALOS PALSAR, CBERS-4A, Sentinel-2, CHIRPS.</li>
-            <li><strong>Programming & Databases:</strong> R (Random Forest, statistical & ROC validation), Python, GAMA/GAML spatial simulation, PostgreSQL/PostGIS, Git.</li>
+            <li><strong>Programming & Data Modelling:</strong> R (Random Forest, statistical & ROC validation), Python, GAMA/GAML spatial simulation, conceptual spatial database & service modeling, Git.</li>
             <li><strong>Languages:</strong> Portuguese (Native), English (Fluent), German (Beginner – A1/A2).</li>
           </ul>
         </div>
