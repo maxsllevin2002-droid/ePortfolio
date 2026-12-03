@@ -234,6 +234,22 @@
     }
     .btn-outline:hover { background: rgba(255,255,255,0.2); text-decoration: none; color: #fff; }
 
+    .btn-sage {
+      background: var(--sage-light);
+      color: var(--forest-dark);
+      border: 1px solid #b9cfc1;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-block;
+      margin-top: 0.75rem;
+    }
+    .btn-sage:hover {
+      background: #d5e5dc;
+      text-decoration: none;
+    }
+
     /* Institutional Logos */
     .logo-bar {
       display: flex;
@@ -300,20 +316,46 @@
       font-size: 1.2rem;
     }
 
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+
     .badge {
       display: inline-block;
       background: var(--sage-light);
       color: var(--forest-dark);
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 0.2rem 0.65rem;
+      padding: 0.22rem 0.65rem;
       border-radius: 6px;
-      margin-bottom: 0.6rem;
     }
 
     .badge-ochre {
       background: var(--ochre-light);
       color: #7c561d;
+    }
+
+    .course-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .course-pill {
+      background: #f3f7f4;
+      border: 1px solid var(--border);
+      color: var(--forest-dark);
+      font-size: 0.8rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .course-pill strong {
+      color: var(--forest-mid);
     }
 
     .meta-bar {
@@ -368,11 +410,11 @@
       border: 2px dashed #b9c9be;
       background: #f7faf8;
       border-radius: 8px;
-      padding: 1.25rem;
+      padding: 1.15rem;
       text-align: center;
       color: var(--muted);
       margin: 1rem 0;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .tag-list {
@@ -476,7 +518,7 @@
             <button class="dropdown-item" data-target="semester1">2. Semester 1 Coursework (PLUS)</button>
             <button class="dropdown-item" data-target="works">3. Example of Works & Maps</button>
             <button class="dropdown-item" data-target="roadmap">4. Semesters 2–4 & Master's Thesis</button>
-            <button class="dropdown-item" data-target="cv">5. Curriculum Vitae & Integrity</button>
+            <button class="dropdown-item" data-target="cv">5. Curriculum Vitae & Creative Pursuits</button>
             <button class="dropdown-item" data-target="contact">6. Contact</button>
           </div>
         </div>
@@ -515,15 +557,18 @@
 
       <div class="grid-2">
         <div class="card">
-          <span class="badge">Academic & Professional Profile</span>
+          <div class="badge-row"><span class="badge">Academic & Professional Profile</span></div>
           <h3>About Me</h3>
           <p>
-            I hold a Bachelor's degree in Geography from the <strong>University of São Paulo (USP)</strong>, including an undergraduate exchange year in Earth System modeling at the <strong>University of Bristol (UK)</strong>. Prior to beginning my MSc studies in Austria, I worked for 18 months as an undergraduate researcher at the <strong>GeoInfra USP Geotechnical Laboratory</strong>, applying GIS, orbital rainfall datasets, and machine learning to model landslide susceptibility along critical railway infrastructure in the Brazilian Amazon.
+            I hold a Bachelor's degree in Geography from the <strong>University of São Paulo (USP)</strong>, including an undergraduate exchange term at the <strong>University of Bristol (UK)</strong> where I completed coursework in <strong>Earth System Modelling</strong> and <strong>Glaciology</strong>. Prior to beginning my MSc studies in Austria, I worked for 18 months as an undergraduate researcher at the <strong>GeoInfra USP Geotechnical Laboratory</strong>, applying GIS, orbital rainfall datasets, and machine learning to model landslide susceptibility along critical railway infrastructure in the Brazilian Amazon.
+          </p>
+          <p style="margin-top: 0.7rem; font-size: 0.92rem; color: var(--muted);">
+            Outside of geospatial science, I am an independent songwriter and multi-instrumentalist, and hold a deep academic interest in history, geopolitics, and comparative literature.
           </p>
           <div class="tag-list">
             <span class="tag">Earth Observation</span>
             <span class="tag">GIS & Spatial Modelling</span>
-            <span class="tag">Geohazards</span>
+            <span class="tag">Geohazards & Glaciology</span>
             <span class="tag">Cartography & Geovisualization</span>
             <span class="tag">Spatial Statistics</span>
             <span class="tag">EQF Level 6 (MSc in Progress)</span>
@@ -531,10 +576,10 @@
         </div>
 
         <div class="card">
-          <span class="badge badge-ochre">Programme Mobility</span>
+          <div class="badge-row"><span class="badge badge-ochre">Programme Mobility</span></div>
           <h3>GeoVisualisation Track Trajectory</h3>
           <ul class="clean-list">
-            <li><strong>Semester 1 (WS 2026/27) — Salzburg, Austria:</strong> Core foundations in Digital Earth, Earth Observation, Big Data, Spatial Thinking & Modelling, and Geoinformatics at <em>Paris Lodron Universität Salzburg (Z_GIS)</em>.</li>
+            <li><strong>Semester 1 (WS 2026/27) — Salzburg, Austria:</strong> Core foundations in Digital Earth, Big Earth Data, Remote Sensing, Spatial Simulation, and Geoinformatics at <em>Paris Lodron Universität Salzburg (Z_GIS)</em>.</li>
             <li><strong>Semester 2 (SS 2027) — Olomouc, Czechia:</strong> Specialization in GeoVisualisation, Cartography, and Geocommunication at <em>Palacký University Olomouc</em>.</li>
             <li><strong>Semester 3 & 4 (2027/28):</strong> Advanced specialization electives, internship/work placement, and Master's Thesis research.</li>
           </ul>
@@ -554,48 +599,129 @@
     <!-- ==================== 2. SEMESTER 1 COURSEWORK ==================== -->
     <section id="semester1" class="page-section">
       <div class="section-header">
-        <h2>Semester 1 Coursework & Reflections (PLUS Salzburg)</h2>
-        <p>Winter Semester 2026/27 • Department of Geoinformatics – Z_GIS • Artifacts, Contributing Courses, and Critical Reflections</p>
+        <h2>Semester 1 Coursework & Artifacts (PLUS Salzburg)</h2>
+        <p>Winter Semester 2026/27 • Department of Geoinformatics – Z_GIS • Mapping Core Courses to Applied Outputs & Reflections</p>
+      </div>
+
+      <!-- CURRICULUM OVERVIEW CARD -->
+      <div class="card">
+        <div class="badge-row"><span class="badge badge-ochre">WS 2026/27 Curriculum Map • Paris Lodron Universität Salzburg</span></div>
+        <h3>Enrolled Units & Interdisciplinary Synthesis</h3>
+        <p>
+          Rather than treating courses in isolation, my Semester 1 artifacts synthesize theoretical foundations, remote sensing methods, spatial system dynamics, and software engineering across my Winter Semester 2026/27 curriculum at Z_GIS:
+        </p>
+        <div class="course-pill-grid">
+          <span class="course-pill"><strong>856.231</strong> Advanced Remote Sensing</span>
+          <span class="course-pill"><strong>856.288</strong> Object-based Image Analysis</span>
+          <span class="course-pill"><strong>856.285</strong> Digital Earth: Big Earth Data Concepts</span>
+          <span class="course-pill"><strong>856.261</strong> Design of Geospatial Data Models & Services</span>
+          <span class="course-pill"><strong>856.252</strong> Practice: Software Development</span>
+          <span class="course-pill"><strong>856.284</strong> Spatial Simulation</span>
+          <span class="course-pill"><strong>651.011</strong> Spatial Thinking & Modelling</span>
+          <span class="course-pill"><strong>651.020</strong> Systems Thinking in Spatial Representations</span>
+          <span class="course-pill"><strong>651.012</strong> Career Development & ePortfolio</span>
+          <span class="course-pill"><strong>BIP.005</strong> Blended Intensive Programme II (BIP)</span>
+        </div>
       </div>
 
       <!-- ARTIFACT 1 -->
       <article class="card">
-        <span class="badge">Course: Career Development & ePortfolio (UE 651.012) • WS 2026/27</span>
-        <h3>Artifact 1: EO4GEO Geospatial & Earth Observation Occupational Profile</h3>
+        <div class="badge-row">
+          <span class="badge">651.012 Career Development & ePortfolio</span>
+          <span class="badge badge-ochre">BIP.005 Blended Intensive Programme II</span>
+        </div>
+        <h3>Artifact 1: EO4GEO Occupational Profile & Professional Positioning</h3>
         <div class="meta-bar">
           <strong>Title:</strong> Geospatial & Earth Observation Analyst, specializing in Environmental Hazards (EQF 6)  | 
           <strong>Author:</strong> Max Levin  | 
           <strong>Date:</strong> November 2026  | 
-          <strong>Link:</strong> <a href="https://eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5" target="_blank" rel="noopener">EO4GEO Profile Tool</a>
+          <strong>Live Profile:</strong> <a href="https://eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5" target="_blank" rel="noopener">EO4GEO Profile Tool ↗</a>
         </div>
         <p>
-          Developed using the official EO4GEO Body of Knowledge (BoK) Occupational Profile Tool and aligned with ESCO descriptors, this profile maps my current competencies across Cartography & Visualization (39%), Analytical Methods (17%), Platforms & Digital Imagery (17%), Geospatial Data, and Geocomputation.
+          Constructed using the official EO4GEO Body of Knowledge (BoK) Occupational Profile Tool and ESCO taxonomy, this artifact audits my current domain expertise—spanning Cartography & Visualization (39%), Analytical Methods (17%), and Platforms & Digital Imagery (17%)—and connects academic coursework with international collaboration experiences from the <strong>Blended Intensive Programme II (BIP.005)</strong>.
         </p>
         <div class="reflection-box">
           <strong>Critical Reflection:</strong>
-          Structuring my background into standardized EO4GEO BoK concepts highlighted a clear bridge between my previous geotechnical GIS work in Brazil and my current MSc focus on geovisualization. Translating practical skills into formal learning outcomes also clarified where I want to deepen my technical toolkit during Semester 1 and 2—particularly in automated web-mapping pipelines and multi-dimensional EO data cubes.
+          Mapping my prior geotechnical GIS experience in Brazil against European EO4GEO competency standards clarified how my Semester 1 modules at PLUS bridge gaps in big EO data architectures and automated geospatial software workflows ahead of my GeoVisualisation specialization in Olomouc.
         </div>
       </article>
 
-      <!-- ARTIFACT 2 (TEMPLATE FOR YOUR LABS/COURSES) -->
+      <!-- ARTIFACT 2 -->
       <article class="card">
-        <span class="badge">Course: Spatial Thinking & Modelling / Digital Earth Modules • WS 2026/27</span>
-        <h3>Artifact 2: Spatial Simulation & Earth Observation Lab Work</h3>
+        <div class="badge-row">
+          <span class="badge">856.284 Spatial Simulation</span>
+          <span class="badge">651.011 Spatial Thinking & Modelling</span>
+          <span class="badge">651.020 Systems Thinking in Spatial Representations</span>
+        </div>
+        <h3>Artifact 2: Agent-Based Spatial Simulation & Systems Modelling (GAMA / GAML)</h3>
         <div class="meta-bar">
-          <strong>Title:</strong> [Edit: Add Specific Lab / Project Title]  | 
+          <strong>Title:</strong> Dynamic Ecological & Land-Use Agent-Based Simulations (NewSavannah, RunRun & Vierkaser Models)  | 
           <strong>Author:</strong> Max Levin  | 
-          <strong>Date:</strong> December 2026  | 
-          <strong>Contributing Course:</strong> [Edit: e.g., Spatial Thinking & Modelling / Big Data Concepts]
+          <strong>Date:</strong> November–December 2026  | 
+          <strong>Tools:</strong> GAMA Platform (GAML), Git
         </div>
         <p>
-          During the first semester at Z_GIS, coursework in spatial simulation (GAMA/GAML), object-based image analysis (GEOBIA), and Earth Observation Analysis-Ready Data (ARD) expanded my workflow from static desktop cartography to reproducible, dynamic spatial modeling.
+          Synthesizing conceptual frameworks from <strong>Spatial Thinking & Modelling (651.011)</strong> and <strong>Systems Thinking in Spatial Representations (651.020)</strong> with hands-on implementation in <strong>Spatial Simulation (856.284)</strong>, I developed and debugged spatial agent-based models (ABMs) in GAML. These models formalize feedback loops, demographic lifecycles, grazing/pasture dynamics, and emergent spatial patterns across heterogeneous landscapes.
         </p>
+        <!-- EDIT HERE: Replace with a screenshot of your GAMA simulation display (e.g., assets/gama_simulation.png) -->
         <div class="figure-slot">
-          [Optional Screenshot Slot: Add an exported map, GAMA simulation view, or workflow diagram from your WS 2026/27 coursework]
+          [Optional Screenshot Slot: Insert an exported GAMA Platform simulation view or system diagram from 856.284 / 651.020]
         </div>
         <div class="reflection-box">
           <strong>Critical Reflection:</strong>
-          Transitioning between agent-based modeling logic and remote sensing processing pipelines required careful attention to spatial scale, temporal resolution, and parameterization. Documenting code and intermediate outputs systematically proved essential for debugging and validating model behavior.
+          <!-- EDIT HERE: Personalize with specific takeaways from your GAMA / Vierkaser / NewSavannah modeling work -->
+          Moving from static statistical susceptibility maps to dynamic agent-based systems shifted how I conceptualize space—treating landscapes not merely as raster layers, but as coupled human-environment systems governed by feedback, thresholds, and emergent behavior. Managing model iterations in a structured Git repository also proved vital when debugging agent lifecycle rules.
+        </div>
+      </article>
+
+      <!-- ARTIFACT 3 -->
+      <article class="card">
+        <div class="badge-row">
+          <span class="badge">856.231 Advanced Remote Sensing</span>
+          <span class="badge">856.288 Object-based Image Analysis</span>
+          <span class="badge">856.285 Digital Earth: Big Earth Data Concepts</span>
+        </div>
+        <h3>Artifact 3: Multi-Scale Earth Observation, GEOBIA & Analysis-Ready Data Workflows</h3>
+        <div class="meta-bar">
+          <strong>Title:</strong> Object-Based Image Analysis (GEOBIA) & Sentinel-2 ARD Spectral Index Pipelines  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> December 2026  | 
+          <strong>Tools:</strong> eCognition, QGIS, Sentinel-2 L2A / ARD, Spectral Indices (BSI)
+        </div>
+        <p>
+          Combining radiometric and spectral theory from <strong>Advanced Remote Sensing (856.231)</strong>, segmentation rulesets in <strong>Object-based Image Analysis (856.288)</strong>, and data cube architectures from <strong>Digital Earth: Big Earth Data Concepts (856.285)</strong>, this work transitions from pixel-level classification to semantic image objects and scalable Analysis-Ready Data (ARD) workflows (including Sentinel-2 Level-2A processing and Bare Soil Index extraction).
+        </p>
+        <!-- EDIT HERE: Replace with a screenshot of your eCognition segmentation or Sentinel-2 output -->
+        <div class="figure-slot">
+          [Optional Screenshot Slot: Insert an eCognition OBIA segmentation map or Sentinel-2 ARD workflow result from 856.288 / 856.285]
+        </div>
+        <div class="reflection-box">
+          <strong>Critical Reflection:</strong>
+          <!-- EDIT HERE: Personalize with specific reflections on eCognition / GEOBIA or Big Earth Data concepts -->
+          Comparing pixel-based remote sensing (such as my prior CBERS-4A NDWI work) with Geographic Object-Based Image Analysis (GEOBIA) demonstrated how multi-resolution segmentation and topological context reduce salt-and-pepper noise on high-resolution imagery. Understanding ARD standards also clarified how standardized preprocessing enables reproducible continental-scale Earth observation.
+        </div>
+      </article>
+
+      <!-- ARTIFACT 4 -->
+      <article class="card">
+        <div class="badge-row">
+          <span class="badge">856.261 Design of Geospatial Data Models & Services</span>
+          <span class="badge">856.252 Practice: Software Development</span>
+        </div>
+        <h3>Artifact 4: Spatial Database Architecture & Reproducible Geospatial Software Engineering</h3>
+        <div class="meta-bar">
+          <strong>Title:</strong> PostgreSQL/PostGIS Spatial Data Modelling & Version-Controlled Python Geoprocessing  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> December 2026  | 
+          <strong>Tools:</strong> PostgreSQL / PostGIS, Python, Git / GitHub
+        </div>
+        <p>
+          Grounded in <strong>Design of Geospatial Data Models and Services (856.261)</strong> and <strong>Practice: Software Development (856.252)</strong>, this artifact focuses on structuring normalized spatial relational schemas in PostgreSQL/PostGIS for web-mapping services alongside modular, version-controlled Python scripts managed via Git.
+        </p>
+        <div class="reflection-box">
+          <strong>Critical Reflection:</strong>
+          <!-- EDIT HERE: Personalize with specific takeaways from your PostGIS or Python software development labs -->
+          Adopting formal relational data modeling and Git version control transformed my coding habits from ad-hoc analysis scripts into maintainable, reusable software components—an essential foundation for building interactive web-mapping applications in Semester 2.
         </div>
       </article>
 
@@ -614,7 +740,7 @@
 
       <!-- WORK 1: ORDINARY KRIGING -->
       <article class="card">
-        <span class="badge">Geostatistics & Climatology • ArcGIS Pro</span>
+        <div class="badge-row"><span class="badge">Geostatistics & Climatology • ArcGIS Pro</span></div>
         <h3>1. Ordinary Kriging Annual Accumulated Rainfall Interpolation</h3>
         <div class="meta-bar">
           <strong>Title:</strong> Interpolação Ordinary Kriging Acumulado Anual (Pindaré River Basin)  | 
@@ -633,7 +759,7 @@
 
       <!-- WORK 2: TWI -->
       <article class="card">
-        <span class="badge">Hydrological Terrain Modelling • ALOS PALSAR DEM (12.5 m)</span>
+        <div class="badge-row"><span class="badge">Hydrological Terrain Modelling • ALOS PALSAR DEM (12.5 m)</span></div>
         <h3>2. Topographic Wetness Index (TWI) & Channel Proximity Analysis</h3>
         <div class="meta-bar">
           <strong>Title:</strong> Spatial Distribution of TWI along a 41 km Section of the Carajás Railway (Buriticupu – Bom Jardim, MA)  | 
@@ -654,14 +780,18 @@
 
       <!-- WORK 3: NDWI -->
       <article class="card">
-        <span class="badge">Optical Remote Sensing • CBERS-4A</span>
+        <div class="badge-row"><span class="badge">Optical Remote Sensing • CBERS-4A</span></div>
         <h3>3. Normalized Difference Wetness Index (NDWI) & Landslide Area Distribution</h3>
         <div class="meta-bar">
-          <strong>Title:</strong> NDWI Map and Class Contribution to Total Corridor Area vs. Mapped Landslide Area  | 
+          <strong>Title:</strong> NDWI Class Contribution to Total Corridor Area vs. Mapped Landslide Area  | 
           <strong>Author:</strong> Max Levin  | 
           <strong>Date:</strong> 2025  | 
           <strong>Sensor:</strong> CBERS-4A (Green & NIR Bands)
         </div>
+        <figure class="work-figure">
+          <img src="assets/NDWI_graph.png" alt="Graph comparing Normalized Difference Wetness Index classes across total railway corridor area and landslide area" />
+          <figcaption>Figure 3: Percentage distribution of Normalized Difference Wetness Index (NDWI) classes comparing total corridor area (grey) vs. mapped landslide area (red).</figcaption>
+        </figure>
         <p>
           Calculated from CBERS-4A Green and Near-Infrared bands using Raster Calculator, the NDWI layer was cross-tabulated against mapped landslide polygons along the 41 km railway corridor. While the corridor is predominantly dry overall, wetter zones with higher NDWI values proved disproportionately critical—accounting for <strong>45.5% of the total landslide area</strong> despite representing only <strong>9% of the study area</strong>.
         </p>
@@ -669,7 +799,7 @@
 
       <!-- WORK 4: RANDOM FOREST SUSCEPTIBILITY -->
       <article class="card">
-        <span class="badge badge-ochre">Machine Learning & Geohazard Cartography • R + ArcGIS Pro</span>
+        <div class="badge-row"><span class="badge badge-ochre">Machine Learning & Geohazard Cartography • R + ArcGIS Pro</span></div>
         <h3>4. Random Forest Landslide Susceptibility Mapping & ROC Validation</h3>
         <div class="meta-bar">
           <strong>Title:</strong> Landslide Susceptibility Map along the Carajás Railway (km 375–411)  | 
@@ -678,7 +808,7 @@
         </div>
         <figure class="work-figure">
           <img src="assets/susceptibility_map.png" alt="Random Forest Landslide Susceptibility Map along the Carajás Railway" />
-          <figcaption>Figure 3: Landslide susceptibility zonation along the Carajás Railway corridor derived from Random Forest modelling (ROC AUC = 0.94).</figcaption>
+          <figcaption>Figure 4: Landslide susceptibility zonation along the Carajás Railway corridor derived from Random Forest modelling (ROC AUC = 0.94).</figcaption>
         </figure>
         <p>
           Integrating 12 morphometric, hydrological, geological, and environmental predictors (screened via Variance Inflation Factor, VIF < 5) and trained on 7,500 positive and 10,000 negative spatially stratified samples in R (1,000 trees, 5-fold cross-validation), the Random Forest model achieved an <strong>ROC AUC of 0.94</strong>. The resulting susceptibility zonation captures <strong>88.1% of observed landslides</strong> within the "Very High" (18.2%) and "Extreme" (69.9%) classes, pinpointing priority embankment segments for geotechnical monitoring.
@@ -703,7 +833,7 @@
 
       <div class="grid-2">
         <div class="card">
-          <span class="badge">Semester 2 • Spring 2027</span>
+          <div class="badge-row"><span class="badge">Semester 2 • Spring 2027</span></div>
           <h3>Palacký University Olomouc (UPOL)</h3>
           <p>
             Focus on the <strong>GeoVisualisation and Geocommunication</strong> specialization track at the Department of Geoinformatics in Olomouc, Czechia—covering advanced thematic cartography, interactive web/3D geovisualization, eye-tracking/usability evaluation, and spatial decision support.
@@ -711,7 +841,7 @@
         </div>
 
         <div class="card">
-          <span class="badge">Semester 3 • Autumn 2027</span>
+          <div class="badge-row"><span class="badge">Semester 3 • Autumn 2027</span></div>
           <h3>Advanced Electives & Blended Intensive Programme</h3>
           <p>
             Deepening technical expertise in cloud-native Earth Observation processing, GeoAI, and applied research methodologies alongside an international work placement or summer school.
@@ -720,7 +850,7 @@
       </div>
 
       <div class="card">
-        <span class="badge badge-ochre">Semester 4 • Spring 2028</span>
+        <div class="badge-row"><span class="badge badge-ochre">Semester 4 • Spring 2028</span></div>
         <h3>Master's Thesis (30 ECTS)</h3>
         <p>
           <strong>Tentative Research Direction:</strong> Integrating Earth Observation time series and interactive geovisualization frameworks to communicate environmental hazard dynamics and spatial uncertainty to technical and non-technical decision-makers.
@@ -729,15 +859,15 @@
 
       <div class="flow-nav">
         <button class="flow-btn" data-target="works">← Previous: Example of Works</button>
-        <button class="flow-btn" data-target="cv">Next: CV & Integrity →</button>
+        <button class="flow-btn" data-target="cv">Next: CV & Creative Pursuits →</button>
       </div>
     </section>
 
-    <!-- ==================== 5. CV & INTEGRITY ==================== -->
+    <!-- ==================== 5. CV & CREATIVE PURSUITS ==================== -->
     <section id="cv" class="page-section">
       <div class="section-header">
-        <h2>Curriculum Vitae & Good Academic Practice</h2>
-        <p>Education, technical competencies, publications, and transparency statement</p>
+        <h2>Curriculum Vitae, Interests & Good Academic Practice</h2>
+        <p>Education, technical competencies, creative pursuits, and transparency statement</p>
       </div>
 
       <div class="grid-2">
@@ -746,17 +876,36 @@
           <ul class="clean-list">
             <li><strong>MSc Copernicus Master in Digital Earth (2026–ongoing):</strong> Paris Lodron Universität Salzburg (AT) & Palacký University Olomouc (CZ). Erasmus+ Scholarship holder.</li>
             <li><strong>BSc in Geography (2022–2026):</strong> University of São Paulo (USP), Brazil.</li>
-            <li><strong>Exchange Programme (2024):</strong> University of Bristol, UK — Earth System & environmental modelling coursework.</li>
+            <li><strong>Exchange Programme (2024):</strong> University of Bristol, UK — Completed undergraduate units in <em>Earth System Modelling</em> and <em>Glaciology</em> alongside humanities electives.</li>
           </ul>
         </div>
 
         <div class="card">
           <h3>Technical & Language Skills</h3>
           <ul class="clean-list">
-            <li><strong>GIS & Remote Sensing:</strong> ArcGIS Pro, QGIS, Google Earth Engine / Climate Engine, ALOS PALSAR, CBERS-4A, Sentinel-2, CHIRPS.</li>
-            <li><strong>Programming & Modelling:</strong> R (Random Forest, statistical & ROC validation), Python, GAMA/GAML spatial simulation, Git.</li>
+            <li><strong>GIS & Remote Sensing:</strong> ArcGIS Pro, QGIS, eCognition (GEOBIA), Google Earth Engine / Climate Engine, ALOS PALSAR, CBERS-4A, Sentinel-2, CHIRPS.</li>
+            <li><strong>Programming & Databases:</strong> R (Random Forest, statistical & ROC validation), Python, GAMA/GAML spatial simulation, PostgreSQL/PostGIS, Git.</li>
             <li><strong>Languages:</strong> Portuguese (Native), English (Fluent), German (Beginner – A1/A2).</li>
           </ul>
+        </div>
+      </div>
+
+      <!-- CREATIVE & HUMANITIES SECTION -->
+      <div class="card">
+        <div class="badge-row"><span class="badge badge-ochre">Beyond Geoinformatics • Music & Humanities</span></div>
+        <h3>Songwriting, Performance & Interdisciplinary Humanities</h3>
+        <div class="grid-2" style="margin-bottom: 0;">
+          <div>
+            <p>
+              <strong>Music & Songwriting:</strong> Proficient in classical and steel-string guitar, bass, and harmonica. I independently compose, record, and publish original folk and alternative music on streaming platforms and perform live at local venues.
+            </p>
+            <a class="btn-sage" href="https://open.spotify.com/artist/0wpDz6PxjlpGFdQ3Rh6TJW?si=XXxlxsn9SLe7e_xyYdnHxA" target="_blank" rel="noopener">Listen on Spotify ↗</a>
+          </div>
+          <div>
+            <p>
+              <strong>History, Geopolitics & Literature:</strong> Alongside my Geography and Earth Observation training, I have completed university coursework at USP and the University of Bristol in <em>International Relations Theory</em>, <em>Imperial & Hellenistic Literature</em>, <em>Hebrew Literature</em>, <em>Soviet Literature & Visual Culture</em>, and <em>Poetics & Rhetoric</em>—strengthening my narrative and critical communication skills.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -783,12 +932,13 @@
       <div class="card">
         <h3>Get in Touch</h3>
         <p style="margin-bottom: 1rem;">
-          I am currently based in <strong>Salzburg, Austria</strong> (Semester 1) and relocating to <strong>Olomouc, Czechia</strong> in Spring 2027. Feel free to reach out via email or explore my geospatial profiles below:
+          I am currently based in <strong>Salzburg, Austria</strong> (Semester 1) and relocating to <strong>Olomouc, Czechia</strong> in Spring 2027. Feel free to reach out via email or explore my geospatial and creative profiles below:
         </p>
         <ul class="clean-list" style="margin-bottom: 1.25rem;">
           <li><strong>University Email:</strong> <a href="mailto:max.levin@stud.plus.ac.at">max.levin@stud.plus.ac.at</a></li>
           <li><strong>EO4GEO Occupational Profile:</strong> <a href="https://eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5" target="_blank" rel="noopener">eo4geo-opt.web.app/#/detail/YjrkTAEWm0VYKp1nvdr5</a></li>
           <li><strong>Programme Portal:</strong> <a href="https://master-cde.eu" target="_blank" rel="noopener">Copernicus Master in Digital Earth (www.master-cde.eu)</a></li>
+          <li><strong>Music / Artist Profile:</strong> <a href="https://open.spotify.com/artist/0wpDz6PxjlpGFdQ3Rh6TJW?si=XXxlxsn9SLe7e_xyYdnHxA" target="_blank" rel="noopener">Spotify Artist Page ↗</a></li>
         </ul>
 
         <button class="btn-primary" type="button" onclick="copyEmail()">Copy Email Address</button>
@@ -796,7 +946,7 @@
       </div>
 
       <div class="flow-nav">
-        <button class="flow-btn" data-target="cv">← Previous: CV & Integrity</button>
+        <button class="flow-btn" data-target="cv">← Previous: CV & Creative Pursuits</button>
         <button class="flow-btn" data-target="home">Back to Home ↑</button>
       </div>
     </section>
