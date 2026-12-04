@@ -31,6 +31,7 @@
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     a { color: var(--forest-mid); text-decoration: none; font-weight: 500; }
@@ -88,7 +89,7 @@
       cursor: pointer;
       font-size: 0.92rem;
       font-weight: 500;
-      transition: all 0.2s ease;
+      transition: all 0.25s ease;
     }
 
     .nav-btn:hover, .nav-btn.active {
@@ -109,7 +110,7 @@
       right: 0;
       top: 110%;
       background: var(--surface);
-      min-width: 245px;
+      min-width: 255px;
       border-radius: 10px;
       box-shadow: 0 10px 28px rgba(24, 54, 41, 0.18);
       border: 1px solid var(--border);
@@ -119,6 +120,12 @@
 
     .dropdown.open .dropdown-content {
       display: block;
+      animation: dropFade 0.18s ease-out;
+    }
+
+    @keyframes dropFade {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .dropdown-item {
@@ -142,27 +149,42 @@
       font-weight: 600;
     }
 
-    /* Main Content Layout */
+    /* Main Content & Directional Sliding Transitions */
     main {
       max-width: 1120px;
       width: 100%;
       margin: 2rem auto;
       padding: 0 1.5rem;
       flex: 1;
+      position: relative;
     }
 
     .page-section {
       display: none;
-      animation: fadeIn 0.25s ease;
+      opacity: 0;
     }
 
     .page-section.active {
       display: block;
+      opacity: 1;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .page-section.slide-in-right {
+      animation: slideInRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-section.slide-in-left {
+      animation: slideInLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-36px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
     /* Hero Banner */
@@ -173,6 +195,16 @@
       border-radius: var(--radius);
       margin-bottom: 2rem;
       box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-art {
+      position: absolute;
+      right: -20px;
+      bottom: -25px;
+      opacity: 0.09;
+      pointer-events: none;
     }
 
     .hero-tag {
@@ -218,6 +250,7 @@
       cursor: pointer;
       font-size: 0.92rem;
       display: inline-block;
+      transition: background 0.2s;
     }
     .btn-primary:hover { background: #a3742f; text-decoration: none; color: #fff; }
 
@@ -231,6 +264,7 @@
       cursor: pointer;
       font-size: 0.92rem;
       display: inline-block;
+      transition: background 0.2s;
     }
     .btn-outline:hover { background: rgba(255,255,255,0.2); text-decoration: none; color: #fff; }
 
@@ -242,8 +276,11 @@
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.88rem;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       margin-top: 0.75rem;
+      transition: background 0.2s;
     }
     .btn-sage:hover {
       background: #d5e5dc;
@@ -276,7 +313,7 @@
       object-fit: contain;
     }
 
-    /* Cards & Grids */
+    /* Cards, Grids & Illustrated Callouts */
     .section-header {
       margin-bottom: 1.5rem;
       border-bottom: 2px solid var(--border);
@@ -308,6 +345,68 @@
       padding: 1.6rem;
       box-shadow: var(--shadow);
       margin-bottom: 1.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 22px rgba(24, 54, 41, 0.09);
+    }
+
+    .card-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .card-icon-box {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--sage-light);
+      color: var(--forest-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #cde0d4;
+    }
+
+    .card-icon-box.ochre {
+      background: var(--ochre-light);
+      color: #8c6222;
+      border-color: #ebd5b3;
+    }
+
+    .split-illustrated {
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .illustration-panel {
+      background: linear-gradient(145deg, #f3f8f5 0%, #e7f0eb 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      text-align: center;
+      color: var(--forest-mid);
+    }
+
+    .illustration-panel.ochre {
+      background: linear-gradient(145deg, #fbf7f0 0%, #f5ebda 100%);
+      border-color: #e8d5b7;
+      color: #875d1e;
+    }
+
+    .illustration-panel span {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-top: 0.55rem;
+      color: var(--muted);
+      line-height: 1.3;
     }
 
     .card h3 {
@@ -448,8 +547,12 @@
       cursor: pointer;
       font-weight: 600;
       font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
     }
-    .flow-btn:hover { background: var(--sage-light); }
+    .flow-btn:hover {
+      background: var(--sage-light);
+      transform: translateY(-1px);
+    }
 
     /* Footer */
     footer {
@@ -481,9 +584,10 @@
 
     .footer-disclaimer a { color: #f6dfb8; }
 
-    @media (max-width: 680px) {
+    @media (max-width: 740px) {
       .hero { padding: 1.6rem; }
       .hero h1 { font-size: 1.65rem; }
+      .split-illustrated { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -521,6 +625,15 @@
     <!-- ==================== 1. HOME ==================== -->
     <section id="home" class="page-section active">
       <div class="hero">
+        <!-- Decorative Topographic Contour & Globe Vector -->
+        <svg class="hero-bg-art" width="320" height="320" viewBox="0 0 200 200" fill="none" stroke="#ffffff" stroke-width="1.5">
+          <circle cx="100" cy="100" r="85" />
+          <ellipse cx="100" cy="100" rx="45" ry="85" />
+          <ellipse cx="100" cy="100" rx="85" ry="35" />
+          <path d="M25 65 Q 100 95, 175 65" />
+          <path d="M25 135 Q 100 105, 175 135" />
+        </svg>
+
         <span class="hero-tag">Erasmus Mundus Joint Master (EMJM) • GeoVisualisation & Geocommunication</span>
         <h1>Max Levin</h1>
         <p>
@@ -546,8 +659,19 @@
 
       <div class="grid-2">
         <div class="card">
-          <div class="badge-row"><span class="badge">Academic & Professional Profile</span></div>
-          <h3>About Me</h3>
+          <div class="card-header-flex">
+            <div>
+              <div class="badge-row"><span class="badge">Academic & Professional Profile</span></div>
+              <h3>About Me</h3>
+            </div>
+            <div class="card-icon-box" title="Geospatial & Earth Observation">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+          </div>
           <p>
             I hold a Bachelor's degree in Geography from the <strong>University of São Paulo (USP)</strong>, including an undergraduate exchange term at the <strong>University of Bristol (UK)</strong> where I completed coursework in <strong>Earth System Modelling</strong> and <strong>Glaciology</strong>. Prior to beginning my MSc studies in Austria, I worked for 18 months as an undergraduate researcher at the <strong>GeoInfra USP Geotechnical Laboratory</strong>, applying GIS, orbital rainfall datasets, and machine learning to model landslide susceptibility along critical railway infrastructure in the Brazilian Amazon.
           </p>
@@ -565,8 +689,19 @@
         </div>
 
         <div class="card">
-          <div class="badge-row"><span class="badge badge-ochre">Programme Mobility</span></div>
-          <h3>GeoVisualisation Track Trajectory</h3>
+          <div class="card-header-flex">
+            <div>
+              <div class="badge-row"><span class="badge badge-ochre">Programme Mobility</span></div>
+              <h3>GeoVisualisation Track Trajectory</h3>
+            </div>
+            <div class="card-icon-box ochre" title="European Mobility Path">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+                <line x1="9" y1="3" x2="9" y2="18"></line>
+                <line x1="15" y1="6" x2="15" y2="21"></line>
+              </svg>
+            </div>
+          </div>
           <ul class="clean-list">
             <li><strong>Semester 1 (WS 2026/27) — Salzburg, Austria:</strong> Core foundations in Digital Earth, Big Earth Data, Remote Sensing, Spatial Simulation, and Geoinformatics at <em>Paris Lodron Universität Salzburg (Z_GIS)</em>.</li>
             <li><strong>Semester 2 (SS 2027) — Olomouc, Czechia:</strong> Specialization in GeoVisualisation, Cartography, and Geocommunication at <em>Palacký University Olomouc</em>.</li>
@@ -589,7 +724,7 @@
     <section id="semester1" class="page-section">
       <div class="section-header">
         <h2>Semester 1 Coursework & Artifacts (PLUS Salzburg)</h2>
-        <p>Winter Semester 2026/27 • Department of Geoinformatics – Z_GIS • Mapping Core Courses to Applied Outputs & Reflections</p>
+        <p>Winter Semester 2026/27 • Department of Geoinformatics – Z_GIS • Mapping Core Courses to Concepts, Outputs & Reflections</p>
       </div>
 
       <!-- CURRICULUM OVERVIEW CARD -->
@@ -615,10 +750,20 @@
 
       <!-- ARTIFACT 1 -->
       <article class="card">
-        <div class="badge-row">
-          <span class="badge">651.012 Career Development & ePortfolio</span>
+        <div class="card-header-flex">
+          <div>
+            <div class="badge-row">
+              <span class="badge">651.012 Career Development & ePortfolio</span>
+            </div>
+            <h3>Artifact 1: SpaceSUITE / EO4GEO Occupational Profile & Competency Alignment</h3>
+          </div>
+          <div class="card-icon-box ochre" title="Competency & Career Mapping">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </div>
         </div>
-        <h3>Artifact 1: SpaceSUITE / EO4GEO Occupational Profile & Competency Alignment</h3>
         <div class="meta-bar">
           <strong>Title:</strong> Geospatial & Earth Observation Analyst, specializing in Environmental Hazards (EQF 6)  | 
           <strong>Author:</strong> Max Levin  | 
@@ -636,12 +781,26 @@
 
       <!-- ARTIFACT 2 -->
       <article class="card">
-        <div class="badge-row">
-          <span class="badge">856.284 Spatial Simulation</span>
-          <span class="badge">651.011 Spatial Thinking & Modelling</span>
-          <span class="badge">651.020 Systems Thinking in Spatial Representations</span>
+        <div class="card-header-flex">
+          <div>
+            <div class="badge-row">
+              <span class="badge">856.284 Spatial Simulation</span>
+              <span class="badge">651.011 Spatial Thinking & Modelling</span>
+              <span class="badge">651.020 Systems Thinking in Spatial Representations</span>
+            </div>
+            <h3>Artifact 2: Agent-Based Spatial Simulation & Systems Modelling (GAMA / GAML)</h3>
+          </div>
+          <div class="card-icon-box" title="Agent-Based Systems & Spatial Networks">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="18" cy="6" r="3"></circle>
+              <circle cx="12" cy="18" r="3"></circle>
+              <line x1="8.5" y1="7.5" x2="15.5" y2="7.5"></line>
+              <line x1="7.5" y1="8.5" x2="10.8" y2="15.3"></line>
+              <line x1="16.5" y1="8.5" x2="13.2" y2="15.3"></line>
+            </svg>
+          </div>
         </div>
-        <h3>Artifact 2: Agent-Based Spatial Simulation & Systems Modelling (GAMA / GAML)</h3>
         <div class="meta-bar">
           <strong>Title:</strong> Dynamic Ecological & Land-Use Agent-Based Simulations (NewSavannah, RunRun & Vierkaser Models)  | 
           <strong>Author:</strong> Max Levin  | 
@@ -661,52 +820,76 @@
         </div>
       </article>
 
-      <!-- ARTIFACT 3 -->
+      <!-- ARTIFACT 3: FOCUSED ON CORE CONCEPTS LEARNED -->
       <article class="card">
-        <div class="badge-row">
-          <span class="badge">856.285 Digital Earth: Big Earth Data Concepts</span>
-          <span class="badge">856.231 Advanced Remote Sensing</span>
-          <span class="badge">856.288 Object-based Image Analysis</span>
+        <div class="card-header-flex">
+          <div>
+            <div class="badge-row">
+              <span class="badge">856.285 Digital Earth: Big Earth Data Concepts</span>
+              <span class="badge">856.231 Advanced Remote Sensing</span>
+              <span class="badge">856.288 Object-based Image Analysis</span>
+            </div>
+            <h3>Artifact 3: Big Earth Data Concepts, Analysis-Ready Data & Object-Based Remote Sensing</h3>
+          </div>
+          <div class="card-icon-box" title="Earth Observation Satellite & Data Cube">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
         </div>
-        <h3>Artifact 3: Big Earth Data & Multi-Scale Remote Sensing — Barren Soil Mapping in State Park of Juquery</h3>
         <div class="meta-bar">
-          <strong>Title:</strong> Barren Soil & Cerrado Vegetation Analysis in Parque Estadual do Juquery (Brazil)  | 
+          <strong>Core Focus:</strong> Analysis-Ready Data (ARD), Earth Observation Data Cubes, Spectral Indices & GEOBIA  | 
           <strong>Author:</strong> Max Levin  | 
           <strong>Date:</strong> December 2026  | 
-          <strong>Tools:</strong> Sentinel-2 Analysis-Ready Data (ARD), Bare Soil Index (BSI), eCognition (OBIA), QGIS
+          <strong>Tools:</strong> Sentinel-2 ARD, eCognition (OBIA), QGIS
         </div>
-        <figure class="work-figure">
-          <img src="assets/Barren_soil_map.png" alt="Barren soil map of State Park of Juquery and surrounding Cerrado vegetation derived from Big Earth Data" />
-          <figcaption>Figure: Barren soil mapping across State Park of Juquery and surrounding Cerrado vegetation, produced using Analysis-Ready Earth Observation data for Big Earth Data Concepts (856.285).</figcaption>
-        </figure>
         <p>
-          Developed for <strong>Digital Earth: Big Earth Data Concepts (856.285)</strong> alongside methodological concepts from <strong>Advanced Remote Sensing (856.231)</strong> and <strong>Object-based Image Analysis (856.288)</strong>, this map delineates exposed barren soil within and around the <strong>State Park of Juquery (Parque Estadual do Juquery)</strong> and its protected <strong>Cerrado</strong> savanna-woodland vegetation. Using Analysis-Ready Data (ARD) workflows and spectral index extraction (Bare Soil Index), the analysis isolates bare ground patches from seasonal Cerrado phenology.
+          Across <strong>Digital Earth: Big Earth Data Concepts (856.285)</strong>, <strong>Advanced Remote Sensing (856.231)</strong>, and <strong>Object-based Image Analysis (856.288)</strong>, my coursework centered on modern paradigms for organizing, standardizing, and extracting semantic information from multi-temporal Earth Observation archives. Key concepts included Analysis-Ready Data (ARD) preprocessing standards, multi-dimensional EO data cubes, radiometric and spectral index derivation, and Geographic Object-Based Image Analysis (GEOBIA)—where pixels are grouped into meaningful image objects using spectral, geometric, and topological rulesets.
         </p>
+        <figure class="work-figure">
+          <img src="assets/Barren_soil_map.png" alt="Illustrative class exercise: barren soil mapping of State Park of Juquery and surrounding Cerrado vegetation" />
+          <figcaption>Figure: Illustrative class exercise from <em>Digital Earth: Big Earth Data Concepts (856.285)</em> — mapping exposed barren soil across State Park of Juquery and surrounding Cerrado vegetation using Sentinel-2 Analysis-Ready Data and spectral indices.</figcaption>
+        </figure>
         <div class="reflection-box">
           <strong>Critical Reflection:</strong>
-          Working with Analysis-Ready Data (ARD) and spectral indices over a seasonal Cerrado ecosystem highlighted how strongly phenological dryness can mimic exposed soil if radiometric normalization and temporal context are overlooked. Pairing Big Earth Data concepts with Object-Based Image Analysis (GEOBIA) also demonstrated how spatial segmentation complements spectral indices when mapping fragmented conservation boundaries.
+          Engaging with Big Earth Data principles and GEOBIA broadened my remote sensing perspective beyond single-scene, pixel-level workflows. Understanding how Analysis-Ready Data and data cubes remove preprocessing bottlenecks—and how multi-resolution segmentation incorporates spatial context—provides a scalable foundation for handling large EO time series in future environmental monitoring projects.
         </div>
       </article>
 
       <!-- ARTIFACT 4 -->
       <article class="card">
-        <div class="badge-row">
-          <span class="badge">856.261 Design of Geospatial Data Models & Services</span>
-          <span class="badge">856.252 Practice: Software Development</span>
-        </div>
-        <h3>Artifact 4: Geospatial Data Modeling & Practical Software Development Foundations</h3>
-        <div class="meta-bar">
-          <strong>Title:</strong> Conceptual Spatial Database & Service Design and Practical Programming Exercises  | 
-          <strong>Author:</strong> Max Levin  | 
-          <strong>Date:</strong> December 2026  | 
-          <strong>Focus:</strong> Relational & Spatial Data Models, OGC Service Concepts, Python & Git Workflows
-        </div>
-        <p>
-          Grounded in <strong>Design of Geospatial Data Models and Services (856.261)</strong> and <strong>Practice: Software Development (856.252)</strong>, this learning stream focuses on understanding how geospatial databases and interoperable web services are structured—from entity-relationship modeling and spatial schemas to standardized data exchange—paired with acquiring practical coding experience in Python and version control with Git.
-        </p>
-        <div class="reflection-box">
-          <strong>Critical Reflection:</strong>
-          Strengthening my conceptual understanding of how spatial data models are organized—alongside building disciplined, hands-on programming habits—bridged a critical gap between running standalone GIS tools and understanding the underlying architecture of spatial databases and software applications.
+        <div class="split-illustrated">
+          <div>
+            <div class="badge-row">
+              <span class="badge">856.261 Design of Geospatial Data Models & Services</span>
+              <span class="badge">856.252 Practice: Software Development</span>
+            </div>
+            <h3>Artifact 4: Geospatial Data Modeling & Practical Software Development Foundations</h3>
+            <div class="meta-bar">
+              <strong>Title:</strong> Conceptual Spatial Database & Service Design and Practical Programming Exercises  | 
+              <strong>Author:</strong> Max Levin  | 
+              <strong>Date:</strong> December 2026  | 
+              <strong>Focus:</strong> Relational & Spatial Data Models, OGC Service Concepts, Python & Git Workflows
+            </div>
+            <p>
+              Grounded in <strong>Design of Geospatial Data Models and Services (856.261)</strong> and <strong>Practice: Software Development (856.252)</strong>, this learning stream focuses on understanding how geospatial databases and interoperable web services are structured—from entity-relationship modeling and spatial schemas to standardized data exchange—paired with acquiring practical coding experience in Python and version control with Git.
+            </p>
+            <div class="reflection-box">
+              <strong>Critical Reflection:</strong>
+              Strengthening my conceptual understanding of how spatial data models are organized—alongside building disciplined, hands-on programming habits—bridged a critical gap between running standalone GIS tools and understanding the underlying architecture of spatial databases and software applications.
+            </div>
+          </div>
+
+          <div class="illustration-panel" aria-hidden="true">
+            <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+            <span>Spatial Data Schemas & Reproducible Code</span>
+          </div>
         </div>
       </article>
 
@@ -835,14 +1018,27 @@
       </div>
 
       <div class="card">
-        <div class="badge-row">
-          <span class="badge badge-ochre">Semester 4 • Spring 2028</span>
-          <span class="badge">Status: Still Being Thought Up</span>
+        <div class="split-illustrated">
+          <div>
+            <div class="badge-row">
+              <span class="badge badge-ochre">Semester 4 • Spring 2028</span>
+              <span class="badge">Status: Still Being Thought Up</span>
+            </div>
+            <h3>Master's Thesis (30 ECTS)</h3>
+            <p>
+              <strong>Current Status:</strong> <em>Still being thought up</em> — as I am currently in Semester 1, I have not yet chosen a specific thesis topic or begun formal thesis work. During Semester 2 in Olomouc, I plan to explore potential research directions at the intersection of Earth Observation, environmental dynamics, and geovisualization before defining my thesis proposal.
+            </p>
+          </div>
+
+          <div class="illustration-panel ochre" aria-hidden="true">
+            <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
+              <path d="M9 18h6"></path>
+              <path d="M10 22h4"></path>
+              <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+            </svg>
+            <span>Topic Ideation & Proposal Stage</span>
+          </div>
         </div>
-        <h3>Master's Thesis (30 ECTS)</h3>
-        <p>
-          <strong>Current Status:</strong> <em>Still being thought up</em> — as I am currently in Semester 1, I have not yet chosen a specific thesis topic or begun formal thesis work. During Semester 2 in Olomouc, I plan to explore potential research directions at the intersection of Earth Observation, environmental dynamics, and geovisualization before defining my thesis proposal.
-        </p>
       </div>
 
       <div class="flow-nav">
@@ -878,21 +1074,47 @@
         </div>
       </div>
 
-      <!-- CREATIVE & HUMANITIES SECTION -->
+      <!-- CREATIVE & HUMANITIES SECTION WITH ACOUSTIC GUITAR & MUSIC NOTATION SVG -->
       <div class="card">
-        <div class="badge-row"><span class="badge badge-ochre">Beyond Geoinformatics • Music & Humanities</span></div>
-        <h3>Songwriting, Performance & Interdisciplinary Humanities</h3>
-        <div class="grid-2" style="margin-bottom: 0;">
+        <div class="split-illustrated">
           <div>
-            <p>
-              <strong>Music & Songwriting:</strong> Proficient in classical and steel-string guitar, bass, and harmonica. I independently compose, record, and publish original folk and alternative music on streaming platforms and perform live at local venues.
-            </p>
-            <a class="btn-sage" href="https://open.spotify.com/artist/0wpDz6PxjlpGFdQ3Rh6TJW?si=XXxlxsn9SLe7e_xyYdnHxA" target="_blank" rel="noopener">Listen on Spotify ↗</a>
+            <div class="badge-row"><span class="badge badge-ochre">Beyond Geoinformatics • Music & Humanities</span></div>
+            <h3>Songwriting, Performance & Interdisciplinary Humanities</h3>
+            <div class="grid-2" style="margin-bottom: 0; margin-top: 0.75rem;">
+              <div>
+                <p>
+                  <strong>Music & Songwriting:</strong> Proficient in classical and steel-string guitar, bass, and harmonica. I independently compose, record, and publish original folk and alternative music on streaming platforms and perform live at local venues.
+                </p>
+                <a class="btn-sage" href="https://open.spotify.com/artist/0wpDz6PxjlpGFdQ3Rh6TJW?si=XXxlxsn9SLe7e_xyYdnHxA" target="_blank" rel="noopener">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                  </svg>
+                  Listen on Spotify ↗
+                </a>
+              </div>
+              <div>
+                <p>
+                  <strong>History, Geopolitics & Literature:</strong> Alongside my Geography and Earth Observation training, I have completed university coursework at USP and the University of Bristol in <em>International Relations Theory</em>, <em>Imperial & Hellenistic Literature</em>, <em>Hebrew Literature</em>, <em>Soviet Literature & Visual Culture</em>, and <em>Poetics & Rhetoric</em>—strengthening my narrative and critical communication skills.
+                </p>
+              </div>
+            </div>
           </div>
-          <div>
-            <p>
-              <strong>History, Geopolitics & Literature:</strong> Alongside my Geography and Earth Observation training, I have completed university coursework at USP and the University of Bristol in <em>International Relations Theory</em>, <em>Imperial & Hellenistic Literature</em>, <em>Hebrew Literature</em>, <em>Soviet Literature & Visual Culture</em>, and <em>Poetics & Rhetoric</em>—strengthening my narrative and critical communication skills.
-            </p>
+
+          <div class="illustration-panel ochre" aria-hidden="true">
+            <!-- Custom Acoustic Guitar & Musical Note Vector Illustration -->
+            <svg width="88" height="88" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
+              <path d="M47 7l10 10-4 4-10-10 4-4z"></path>
+              <line x1="45" y1="15" x2="29" y2="31"></line>
+              <path d="M26 26c-4-2-9-1-12 2-3 3-3 7-2 10-4 2-6 7-4 12 2 5 8 8 13 6 5-2 7-7 5-11 3 1 7 0 10-3 3-3 4-8 2-12"></path>
+              <circle cx="24" cy="36" r="3.5"></circle>
+              <line x1="15" y1="45" x2="20" y2="50"></line>
+              <path d="M48 38v12a3 3 0 1 1-3-3"></path>
+              <path d="M56 34v12a3 3 0 1 1-3-3"></path>
+              <line x1="48" y1="38" x2="56" y2="34"></line>
+            </svg>
+            <span>Songwriting, Guitar & Humanities</span>
           </div>
         </div>
       </div>
@@ -967,20 +1189,38 @@
   </footer>
 
   <script>
+    const sectionOrder = ['home', 'semester1', 'works', 'roadmap', 'cv', 'contact'];
+    let currentSectionId = 'home';
+
     const sections = document.querySelectorAll('.page-section');
     const navButtons = document.querySelectorAll('[data-target]');
     const dropdown = document.getElementById('sectionsDropdown');
     const dropdownToggle = document.getElementById('dropdownToggle');
 
     function showSection(targetId) {
+      if (targetId === currentSectionId) {
+        dropdown.classList.remove('open');
+        return;
+      }
+
+      const oldIndex = sectionOrder.indexOf(currentSectionId);
+      const newIndex = sectionOrder.indexOf(targetId);
+      const slideClass = newIndex >= oldIndex ? 'slide-in-right' : 'slide-in-left';
+
       sections.forEach(sec => {
-        sec.classList.toggle('active', sec.id === targetId);
+        sec.classList.remove('active', 'slide-in-right', 'slide-in-left');
+        if (sec.id === targetId) {
+          sec.classList.add('active');
+          void sec.offsetWidth; // trigger reflow for smooth restart
+          sec.classList.add(slideClass);
+        }
       });
 
       document.querySelectorAll('.nav-btn[data-target]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.target === targetId);
       });
 
+      currentSectionId = targetId;
       dropdown.classList.remove('open');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
