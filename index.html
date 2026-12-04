@@ -394,7 +394,7 @@
       object-fit: contain;
     }
 
-    /* Cards, Grids & Standardized Colorful Icons */
+    /* Cards, Grids & Standardized Icons */
     .section-header {
       margin-bottom: 1.5rem;
       border-bottom: 2px solid var(--border);
@@ -440,6 +440,13 @@
       gap: 1rem;
     }
 
+    .card-icon-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
     .card-icon-box {
       flex-shrink: 0;
       width: 58px;
@@ -456,14 +463,6 @@
     .card-icon-box.ochre {
       background: linear-gradient(145deg, #fcf7ee 0%, #f6ead4 100%);
       border-color: #e8d2ad;
-    }
-
-    .card-icon-box.music-large {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #fcf6ec 0%, #f5e6cc 100%);
-      border-color: #e5cb9f;
     }
 
     .card h3 {
@@ -960,7 +959,7 @@
         </div>
       </article>
 
-      <!-- ARTIFACT 4 (STANDARDIZED ICON BOX & CLEAR DATABASE + CODE ICON) -->
+      <!-- ARTIFACT 4 -->
       <article class="card">
         <div class="card-header-flex">
           <div>
@@ -973,13 +972,11 @@
           <!-- Clear Multi-Color Structured Data Tables + Code Brackets Icon -->
           <div class="card-icon-box" title="Spatial Data Models & Software Code">
             <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-              <!-- Structured Schema Table -->
               <rect x="4" y="6" width="16" height="22" rx="2.5" fill="#ffffff" stroke="#183629" stroke-width="1.6"/>
               <rect x="4" y="6" width="16" height="6" rx="2" fill="#254e3c"/>
               <line x1="4" y1="17" x2="20" y2="17" stroke="#94a3b8" stroke-width="1.2"/>
               <line x1="4" y1="22" x2="20" y2="22" stroke="#94a3b8" stroke-width="1.2"/>
               <line x1="10" y1="12" x2="10" y2="28" stroke="#94a3b8" stroke-width="1.2"/>
-              <!-- Code Badge Overlay -->
               <rect x="16" y="16" width="16" height="14" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.4"/>
               <polyline points="21,20 18.5,23 21,26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               <polyline points="27,20 29.5,23 27,26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1166,7 +1163,18 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3>Education</h3>
+          <div class="card-header-flex">
+            <h3>Education</h3>
+            <!-- Simple Black Graduation Cap Icon -->
+            <div class="card-icon-box" title="Academic Degrees">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <polygon points="18,8 4,15 18,22 32,15" fill="#111827"/>
+                <path d="M10 18.5V25c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-6.5" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="30" y1="16" x2="30" y2="25" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="30" cy="25.5" r="1.5" fill="#111827"/>
+              </svg>
+            </div>
+          </div>
           <ul class="clean-list">
             <li><strong>MSc Copernicus Master in Digital Earth (2026–ongoing):</strong> Paris Lodron Universität Salzburg (AT) & Palacký University Olomouc (CZ). Erasmus+ Scholarship holder.</li>
             <li><strong>BSc in Geography (2022–2026):</strong> University of São Paulo (USP), Brazil.</li>
@@ -1175,7 +1183,28 @@
         </div>
 
         <div class="card">
-          <h3>Technical & Language Skills</h3>
+          <div class="card-header-flex">
+            <h3>Technical & Language Skills</h3>
+            <!-- Computer + Speaking Icons -->
+            <div class="card-icon-group">
+              <div class="card-icon-box" title="Computing, GIS & Software">
+                <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                  <rect x="5" y="7" width="26" height="17" rx="2.5" fill="#e0f2fe" stroke="#183629" stroke-width="1.8"/>
+                  <line x1="18" y1="24" x2="18" y2="29" stroke="#183629" stroke-width="2"/>
+                  <line x1="12" y1="29" x2="24" y2="29" stroke="#183629" stroke-width="2" stroke-linecap="round"/>
+                  <polyline points="14,13 11,15.5 14,18" stroke="#254e3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <polyline points="22,13 25,15.5 22,18" stroke="#254e3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="card-icon-box ochre" title="Spoken Languages">
+                <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                  <path d="M7 10a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H15l-6 5v-5H10a3 3 0 0 1-3-3V10z" fill="#fef3c7" stroke="#78350f" stroke-width="1.8" stroke-linejoin="round"/>
+                  <line x1="12" y1="13" x2="24" y2="13" stroke="#b8863b" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="12" y1="18" x2="20" y2="18" stroke="#b8863b" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
           <ul class="clean-list">
             <li><strong>GIS & Remote Sensing:</strong> ArcGIS Pro, QGIS, eCognition (GEOBIA), Google Earth Engine / Climate Engine, ALOS PALSAR, CBERS-4A, Sentinel-2, CHIRPS.</li>
             <li><strong>Programming & Data Modelling:</strong> R (Random Forest, statistical & ROC validation), Python, GAMA/GAML spatial simulation, conceptual spatial database & service modeling, Git.</li>
@@ -1184,27 +1213,34 @@
         </div>
       </div>
 
-      <!-- CREATIVE & HUMANITIES SECTION WITH LARGE COLORFUL MUSICAL NOTATION ICON -->
+      <!-- CREATIVE & HUMANITIES SECTION WITH BOOK ICON + SIMPLE BLACK EIGHTH NOTES -->
       <div class="card">
         <div class="card-header-flex">
           <div>
             <div class="badge-row"><span class="badge badge-ochre">Beyond Geoinformatics • Music & Humanities</span></div>
             <h3>Songwriting, Performance & Interdisciplinary Humanities</h3>
           </div>
-          <!-- Large, Clean, Colorful Musical Notation Icon -->
-          <div class="card-icon-box music-large" title="Music Composition & Songwriting">
-            <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
-              <!-- Subtle Staff Lines -->
-              <line x1="6" y1="14" x2="42" y2="14" stroke="#d6c2a1" stroke-width="1.2"/>
-              <line x1="6" y1="21" x2="42" y2="21" stroke="#d6c2a1" stroke-width="1.2"/>
-              <line x1="6" y1="28" x2="42" y2="28" stroke="#d6c2a1" stroke-width="1.2"/>
-              <line x1="6" y1="35" x2="42" y2="35" stroke="#d6c2a1" stroke-width="1.2"/>
-              <!-- Colorful Beamed Eighth Notes -->
-              <path d="M18 33V12l17-4v21" stroke="#183629" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M18 16.5l17-4" stroke="#b8863b" stroke-width="2.6" stroke-linecap="round"/>
-              <ellipse cx="14" cy="33" rx="4.5" ry="3.4" transform="rotate(-18 14 33)" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
-              <ellipse cx="31" cy="29" rx="4.5" ry="3.4" transform="rotate(-18 31 29)" fill="#254e3c" stroke="#183629" stroke-width="1.5"/>
-            </svg>
+          <div class="card-icon-group">
+            <!-- Open Book Icon for Literature & Humanities -->
+            <div class="card-icon-box ochre" title="Literature & Humanities">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <path d="M18 10c-3-2-7.5-2.5-11-1.5v17c3.5-1 8-.5 11 1.5 3-2 7.5-2.5 11-1.5v-17c-3.5-1-8-.5-11 1.5z" fill="#fffbeb" stroke="#78350f" stroke-width="1.8" stroke-linejoin="round"/>
+                <line x1="18" y1="10" x2="18" y2="27" stroke="#78350f" stroke-width="1.6"/>
+                <line x1="10" y1="14" x2="15" y2="14.5" stroke="#b8863b" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="10" y1="18.5" x2="15" y2="19" stroke="#b8863b" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="21" y1="14.5" x2="26" y2="14" stroke="#b8863b" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="21" y1="19" x2="26" y2="18.5" stroke="#b8863b" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <!-- Simple Black Beamed Eighth Notes Icon -->
+            <div class="card-icon-box ochre" title="Music Composition & Songwriting">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <path d="M14 26V10l13-3v16" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="14" y1="14.5" x2="27" y2="11.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+                <ellipse cx="11" cy="26" rx="3.8" ry="2.8" transform="rotate(-18 11 26)" fill="#111827"/>
+                <ellipse cx="24" cy="23" rx="3.8" ry="2.8" transform="rotate(-18 24 23)" fill="#111827"/>
+              </svg>
+            </div>
           </div>
         </div>
 
