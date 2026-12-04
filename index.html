@@ -149,12 +149,93 @@
       font-weight: 600;
     }
 
+    /* Quick Slide Progress Strip */
+    .slide-strip {
+      background: #e9efe9;
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 1.5rem;
+    }
+
+    .slide-strip-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .slide-dot {
+      height: 9px;
+      width: 24px;
+      border-radius: 999px;
+      border: none;
+      background: #c5d4c8;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .slide-dot:hover {
+      background: var(--sage);
+    }
+
+    .slide-dot.active {
+      width: 42px;
+      background: var(--forest-mid);
+    }
+
+    .slide-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Floating Side Slide Arrows (Always Accessible) */
+    .side-slide-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 950;
+      width: 44px;
+      height: 64px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--forest-dark);
+      box-shadow: 0 4px 16px rgba(24, 54, 41, 0.14);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .side-slide-btn:hover {
+      background: var(--forest-mid);
+      color: #fff;
+      border-color: var(--forest-mid);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .side-slide-btn.prev { left: 14px; }
+    .side-slide-btn.next { right: 14px; }
+
     /* Main Content & Directional Sliding Transitions */
     main {
       max-width: 1120px;
       width: 100%;
       margin: 2rem auto;
-      padding: 0 1.5rem;
+      padding: 0 3.75rem;
       flex: 1;
       position: relative;
     }
@@ -178,12 +259,12 @@
     }
 
     @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(36px); }
+      from { opacity: 0; transform: translateX(48px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
     @keyframes slideInLeft {
-      from { opacity: 0; transform: translateX(-36px); }
+      from { opacity: 0; transform: translateX(-48px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
@@ -203,7 +284,7 @@
       position: absolute;
       right: -20px;
       bottom: -25px;
-      opacity: 0.09;
+      opacity: 0.1;
       pointer-events: none;
     }
 
@@ -313,7 +394,7 @@
       object-fit: contain;
     }
 
-    /* Cards, Grids & Illustrated Callouts */
+    /* Cards, Grids & Standardized Colorful Icons */
     .section-header {
       margin-bottom: 1.5rem;
       border-bottom: 2px solid var(--border);
@@ -345,7 +426,7 @@
       padding: 1.6rem;
       box-shadow: var(--shadow);
       margin-bottom: 1.5rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: box-shadow 0.2s ease;
     }
 
     .card:hover {
@@ -361,52 +442,28 @@
 
     .card-icon-box {
       flex-shrink: 0;
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
-      background: var(--sage-light);
-      color: var(--forest-mid);
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #f0f7f3 0%, #e1efe7 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid #cde0d4;
+      border: 1px solid #c6ddd0;
+      box-shadow: 0 2px 6px rgba(24, 54, 41, 0.06);
     }
 
     .card-icon-box.ochre {
-      background: var(--ochre-light);
-      color: #8c6222;
-      border-color: #ebd5b3;
+      background: linear-gradient(145deg, #fcf7ee 0%, #f6ead4 100%);
+      border-color: #e8d2ad;
     }
 
-    .split-illustrated {
-      display: grid;
-      grid-template-columns: 1fr 190px;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    .illustration-panel {
-      background: linear-gradient(145deg, #f3f8f5 0%, #e7f0eb 100%);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem;
-      text-align: center;
-      color: var(--forest-mid);
-    }
-
-    .illustration-panel.ochre {
-      background: linear-gradient(145deg, #fbf7f0 0%, #f5ebda 100%);
-      border-color: #e8d5b7;
-      color: #875d1e;
-    }
-
-    .illustration-panel span {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      margin-top: 0.55rem;
-      color: var(--muted);
-      line-height: 1.3;
+    .card-icon-box.music-large {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fcf6ec 0%, #f5e6cc 100%);
+      border-color: #e5cb9f;
     }
 
     .card h3 {
@@ -584,10 +641,19 @@
 
     .footer-disclaimer a { color: #f6dfb8; }
 
-    @media (max-width: 740px) {
+    @media (max-width: 820px) {
+      main { padding: 0 1.25rem; }
+      .side-slide-btn {
+        width: 36px;
+        height: 52px;
+        font-size: 1.25rem;
+        opacity: 0.88;
+      }
+      .side-slide-btn.prev { left: 6px; }
+      .side-slide-btn.next { right: 6px; }
       .hero { padding: 1.6rem; }
       .hero h1 { font-size: 1.65rem; }
-      .split-illustrated { grid-template-columns: 1fr; }
+      .slide-hint { display: none; }
     }
   </style>
 </head>
@@ -621,11 +687,30 @@
     </div>
   </header>
 
-  <main>
+  <!-- Quick Page Indicator & Always-Available Slide Strip -->
+  <div class="slide-strip">
+    <div class="slide-strip-inner">
+      <span id="currentPageLabel"><strong>1 / 6:</strong> Home & Profile Overview</span>
+      <div class="slide-dots" role="tablist" aria-label="Section slides">
+        <button class="slide-dot active" data-target="home" title="1. Home"></button>
+        <button class="slide-dot" data-target="semester1" title="2. Semester 1 Coursework"></button>
+        <button class="slide-dot" data-target="works" title="3. Example of Works"></button>
+        <button class="slide-dot" data-target="roadmap" title="4. Semesters 2–4 & Thesis"></button>
+        <button class="slide-dot" data-target="cv" title="5. Curriculum Vitae"></button>
+        <button class="slide-dot" data-target="contact" title="6. Contact"></button>
+      </div>
+      <span class="slide-hint">Tip: Use side arrows, ← / → keys, or swipe to slide</span>
+    </div>
+  </div>
+
+  <!-- Floating Left / Right Edge Slide Buttons -->
+  <button class="side-slide-btn prev" id="prevSlideBtn" type="button" title="Previous section (←)" aria-label="Previous section">‹</button>
+  <button class="side-slide-btn next" id="nextSlideBtn" type="button" title="Next section (→)" aria-label="Next section">›</button>
+
+  <main id="swipeContainer">
     <!-- ==================== 1. HOME ==================== -->
     <section id="home" class="page-section active">
       <div class="hero">
-        <!-- Decorative Topographic Contour & Globe Vector -->
         <svg class="hero-bg-art" width="320" height="320" viewBox="0 0 200 200" fill="none" stroke="#ffffff" stroke-width="1.5">
           <circle cx="100" cy="100" r="85" />
           <ellipse cx="100" cy="100" rx="45" ry="85" />
@@ -664,11 +749,13 @@
               <div class="badge-row"><span class="badge">Academic & Professional Profile</span></div>
               <h3>About Me</h3>
             </div>
-            <div class="card-icon-box" title="Geospatial & Earth Observation">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            <!-- Colorful Earth Globe Icon -->
+            <div class="card-icon-box" title="Earth Observation & Geography">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="14" fill="#3b82f6" fill-opacity="0.2" stroke="#1d4ed8" stroke-width="1.8"/>
+                <path d="M10 12c2-1 5-1 6 1s0 4 2 5 4 0 5 2-1 5-3 6-4-1-6-1-3 2-5 1-2-4-1-7 0-6 2-7z" fill="#2e7d32" fill-opacity="0.75"/>
+                <path d="M23 9c2 1 4 3 4 5s-2 3-4 2-2-4 0-7z" fill="#3d7a5e"/>
+                <ellipse cx="18" cy="18" rx="14" ry="5.5" stroke="#183629" stroke-width="1.2" stroke-dasharray="2 2"/>
               </svg>
             </div>
           </div>
@@ -694,11 +781,14 @@
               <div class="badge-row"><span class="badge badge-ochre">Programme Mobility</span></div>
               <h3>GeoVisualisation Track Trajectory</h3>
             </div>
+            <!-- Colorful Folded Map & Route Pin Icon -->
             <div class="card-icon-box ochre" title="European Mobility Path">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
-                <line x1="9" y1="3" x2="9" y2="18"></line>
-                <line x1="15" y1="6" x2="15" y2="21"></line>
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <polygon points="4,9 13,6 23,10 32,7 32,27 23,30 13,26 4,29" fill="#d1fae5" stroke="#183629" stroke-width="1.6" stroke-linejoin="round"/>
+                <polygon points="13,6 23,10 23,30 13,26" fill="#a7f3d0"/>
+                <path d="M9 21 Q 18 14, 26 16" stroke="#b8863b" stroke-width="2" stroke-dasharray="2.5 2"/>
+                <path d="M25 8c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 7.5 4.5 7.5s4.5-4.1 4.5-7.5C29.5 10 27.5 8 25 8z" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
+                <circle cx="25" cy="12.5" r="1.5" fill="#fff"/>
               </svg>
             </div>
           </div>
@@ -757,10 +847,14 @@
             </div>
             <h3>Artifact 1: SpaceSUITE / EO4GEO Occupational Profile & Competency Alignment</h3>
           </div>
-          <div class="card-icon-box ochre" title="Competency & Career Mapping">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          <!-- Colorful Compass Icon -->
+          <div class="card-icon-box ochre" title="Career Navigation & Competency Compass">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="13" fill="#fef3c7" stroke="#92400e" stroke-width="1.8"/>
+              <circle cx="18" cy="18" r="9.5" stroke="#d97706" stroke-width="1" stroke-dasharray="2 2"/>
+              <polygon points="24,12 20,20 12,24 16,16" fill="#254e3c"/>
+              <polygon points="24,12 20,20 16,16" fill="#dc2626"/>
+              <circle cx="18" cy="18" r="2" fill="#fbbf24" stroke="#183629" stroke-width="1"/>
             </svg>
           </div>
         </div>
@@ -790,14 +884,15 @@
             </div>
             <h3>Artifact 2: Agent-Based Spatial Simulation & Systems Modelling (GAMA / GAML)</h3>
           </div>
-          <div class="card-icon-box" title="Agent-Based Systems & Spatial Networks">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="6" cy="6" r="3"></circle>
-              <circle cx="18" cy="6" r="3"></circle>
-              <circle cx="12" cy="18" r="3"></circle>
-              <line x1="8.5" y1="7.5" x2="15.5" y2="7.5"></line>
-              <line x1="7.5" y1="8.5" x2="10.8" y2="15.3"></line>
-              <line x1="16.5" y1="8.5" x2="13.2" y2="15.3"></line>
+          <!-- Colorful Multi-Agent Network Icon -->
+          <div class="card-icon-box" title="Agent-Based Spatial Network">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <line x1="10" y1="10" x2="26" y2="10" stroke="#3d7a5e" stroke-width="2"/>
+              <line x1="10" y1="10" x2="18" y2="26" stroke="#3d7a5e" stroke-width="2"/>
+              <line x1="26" y1="10" x2="18" y2="26" stroke="#b8863b" stroke-width="2" stroke-dasharray="3 2"/>
+              <circle cx="10" cy="10" r="4.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+              <circle cx="26" cy="10" r="4.5" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+              <circle cx="18" cy="26" r="5" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
             </svg>
           </div>
         </div>
@@ -820,7 +915,7 @@
         </div>
       </article>
 
-      <!-- ARTIFACT 3: FOCUSED ON CORE CONCEPTS LEARNED -->
+      <!-- ARTIFACT 3 -->
       <article class="card">
         <div class="card-header-flex">
           <div>
@@ -831,11 +926,18 @@
             </div>
             <h3>Artifact 3: Big Earth Data Concepts, Analysis-Ready Data & Object-Based Remote Sensing</h3>
           </div>
-          <div class="card-icon-box" title="Earth Observation Satellite & Data Cube">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          <!-- Colorful Earth Observation Satellite Icon -->
+          <div class="card-icon-box" title="Earth Observation Satellite & Spectral Sensing">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <rect x="3" y="13" width="8" height="10" rx="1.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.4"/>
+              <line x1="7" y1="13" x2="7" y2="23" stroke="#93c5fd" stroke-width="1"/>
+              <rect x="25" y="13" width="8" height="10" rx="1.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.4"/>
+              <line x1="29" y1="13" x2="29" y2="23" stroke="#93c5fd" stroke-width="1"/>
+              <rect x="13" y="11" width="10" height="14" rx="2" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+              <line x1="11" y1="18" x2="13" y2="18" stroke="#183629" stroke-width="1.8"/>
+              <line x1="23" y1="18" x2="25" y2="18" stroke="#183629" stroke-width="1.8"/>
+              <path d="M14 28 Q 18 31, 22 28" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M11 31 Q 18 35, 25 31" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
           </div>
         </div>
@@ -858,38 +960,44 @@
         </div>
       </article>
 
-      <!-- ARTIFACT 4 -->
+      <!-- ARTIFACT 4 (STANDARDIZED ICON BOX & CLEAR DATABASE + CODE ICON) -->
       <article class="card">
-        <div class="split-illustrated">
+        <div class="card-header-flex">
           <div>
             <div class="badge-row">
               <span class="badge">856.261 Design of Geospatial Data Models & Services</span>
               <span class="badge">856.252 Practice: Software Development</span>
             </div>
             <h3>Artifact 4: Geospatial Data Modeling & Practical Software Development Foundations</h3>
-            <div class="meta-bar">
-              <strong>Title:</strong> Conceptual Spatial Database & Service Design and Practical Programming Exercises  | 
-              <strong>Author:</strong> Max Levin  | 
-              <strong>Date:</strong> December 2026  | 
-              <strong>Focus:</strong> Relational & Spatial Data Models, OGC Service Concepts, Python & Git Workflows
-            </div>
-            <p>
-              Grounded in <strong>Design of Geospatial Data Models and Services (856.261)</strong> and <strong>Practice: Software Development (856.252)</strong>, this learning stream focuses on understanding how geospatial databases and interoperable web services are structured—from entity-relationship modeling and spatial schemas to standardized data exchange—paired with acquiring practical coding experience in Python and version control with Git.
-            </p>
-            <div class="reflection-box">
-              <strong>Critical Reflection:</strong>
-              Strengthening my conceptual understanding of how spatial data models are organized—alongside building disciplined, hands-on programming habits—bridged a critical gap between running standalone GIS tools and understanding the underlying architecture of spatial databases and software applications.
-            </div>
           </div>
-
-          <div class="illustration-panel" aria-hidden="true">
-            <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
-              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          <!-- Clear Multi-Color Structured Data Tables + Code Brackets Icon -->
+          <div class="card-icon-box" title="Spatial Data Models & Software Code">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <!-- Structured Schema Table -->
+              <rect x="4" y="6" width="16" height="22" rx="2.5" fill="#ffffff" stroke="#183629" stroke-width="1.6"/>
+              <rect x="4" y="6" width="16" height="6" rx="2" fill="#254e3c"/>
+              <line x1="4" y1="17" x2="20" y2="17" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="4" y1="22" x2="20" y2="22" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="10" y1="12" x2="10" y2="28" stroke="#94a3b8" stroke-width="1.2"/>
+              <!-- Code Badge Overlay -->
+              <rect x="16" y="16" width="16" height="14" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.4"/>
+              <polyline points="21,20 18.5,23 21,26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="27,20 29.5,23 27,26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>Spatial Data Schemas & Reproducible Code</span>
           </div>
+        </div>
+        <div class="meta-bar">
+          <strong>Title:</strong> Conceptual Spatial Database & Service Design and Practical Programming Exercises  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> December 2026  | 
+          <strong>Focus:</strong> Relational & Spatial Data Models, OGC Service Concepts, Python & Git Workflows
+        </div>
+        <p>
+          Grounded in <strong>Design of Geospatial Data Models and Services (856.261)</strong> and <strong>Practice: Software Development (856.252)</strong>, this learning stream focuses on understanding how geospatial databases and interoperable web services are structured—from entity-relationship modeling and spatial schemas to standardized data exchange—paired with acquiring practical coding experience in Python and version control with Git.
+        </p>
+        <div class="reflection-box">
+          <strong>Critical Reflection:</strong>
+          Strengthening my conceptual understanding of how spatial data models are organized—alongside building disciplined, hands-on programming habits—bridged a critical gap between running standalone GIS tools and understanding the underlying architecture of spatial databases and software applications.
         </div>
       </article>
 
@@ -1018,27 +1126,29 @@
       </div>
 
       <div class="card">
-        <div class="split-illustrated">
+        <div class="card-header-flex">
           <div>
             <div class="badge-row">
               <span class="badge badge-ochre">Semester 4 • Spring 2028</span>
               <span class="badge">Status: Still Being Thought Up</span>
             </div>
             <h3>Master's Thesis (30 ECTS)</h3>
-            <p>
-              <strong>Current Status:</strong> <em>Still being thought up</em> — as I am currently in Semester 1, I have not yet chosen a specific thesis topic or begun formal thesis work. During Semester 2 in Olomouc, I plan to explore potential research directions at the intersection of Earth Observation, environmental dynamics, and geovisualization before defining my thesis proposal.
-            </p>
           </div>
-
-          <div class="illustration-panel ochre" aria-hidden="true">
-            <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
-              <path d="M9 18h6"></path>
-              <path d="M10 22h4"></path>
-              <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+          <!-- Colorful Glowing Idea Lightbulb Icon -->
+          <div class="card-icon-box ochre" title="Research Ideation">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <path d="M18 6a9 9 0 0 0-5.4 16.2c1 .8 1.6 2 1.8 3.3h7.2c.2-1.3.8-2.5 1.8-3.3A9 9 0 0 0 18 6z" fill="#fbbf24" stroke="#92400e" stroke-width="1.6"/>
+              <rect x="14.5" y="25.5" width="7" height="2.5" rx="1" fill="#94a3b8" stroke="#334155" stroke-width="1.2"/>
+              <rect x="15.5" y="28.5" width="5" height="2.2" rx="1" fill="#64748b"/>
+              <line x1="18" y1="2" x2="18" y2="4" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="7" y1="7" x2="8.5" y2="8.5" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="29" y1="7" x2="27.5" y2="8.5" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
-            <span>Topic Ideation & Proposal Stage</span>
           </div>
         </div>
+        <p>
+          <strong>Current Status:</strong> <em>Still being thought up</em> — as I am currently in Semester 1, I have not yet chosen a specific thesis topic or begun formal thesis work. During Semester 2 in Olomouc, I plan to explore potential research directions at the intersection of Earth Observation, environmental dynamics, and geovisualization before defining my thesis proposal.
+        </p>
       </div>
 
       <div class="flow-nav">
@@ -1074,47 +1184,48 @@
         </div>
       </div>
 
-      <!-- CREATIVE & HUMANITIES SECTION WITH ACOUSTIC GUITAR & MUSIC NOTATION SVG -->
+      <!-- CREATIVE & HUMANITIES SECTION WITH LARGE COLORFUL MUSICAL NOTATION ICON -->
       <div class="card">
-        <div class="split-illustrated">
+        <div class="card-header-flex">
           <div>
             <div class="badge-row"><span class="badge badge-ochre">Beyond Geoinformatics • Music & Humanities</span></div>
             <h3>Songwriting, Performance & Interdisciplinary Humanities</h3>
-            <div class="grid-2" style="margin-bottom: 0; margin-top: 0.75rem;">
-              <div>
-                <p>
-                  <strong>Music & Songwriting:</strong> Proficient in classical and steel-string guitar, bass, and harmonica. I independently compose, record, and publish original folk and alternative music on streaming platforms and perform live at local venues.
-                </p>
-                <a class="btn-sage" href="https://open.spotify.com/artist/0wpDz6PxjlpGFdQ3Rh6TJW?si=XXxlxsn9SLe7e_xyYdnHxA" target="_blank" rel="noopener">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18V5l12-2v13"></path>
-                    <circle cx="6" cy="18" r="3"></circle>
-                    <circle cx="18" cy="16" r="3"></circle>
-                  </svg>
-                  Listen on Spotify ↗
-                </a>
-              </div>
-              <div>
-                <p>
-                  <strong>History, Geopolitics & Literature:</strong> Alongside my Geography and Earth Observation training, I have completed university coursework at USP and the University of Bristol in <em>International Relations Theory</em>, <em>Imperial & Hellenistic Literature</em>, <em>Hebrew Literature</em>, <em>Soviet Literature & Visual Culture</em>, and <em>Poetics & Rhetoric</em>—strengthening my narrative and critical communication skills.
-                </p>
-              </div>
-            </div>
           </div>
-
-          <div class="illustration-panel ochre" aria-hidden="true">
-            <!-- Custom Acoustic Guitar & Musical Note Vector Illustration -->
-            <svg width="88" height="88" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
-              <path d="M47 7l10 10-4 4-10-10 4-4z"></path>
-              <line x1="45" y1="15" x2="29" y2="31"></line>
-              <path d="M26 26c-4-2-9-1-12 2-3 3-3 7-2 10-4 2-6 7-4 12 2 5 8 8 13 6 5-2 7-7 5-11 3 1 7 0 10-3 3-3 4-8 2-12"></path>
-              <circle cx="24" cy="36" r="3.5"></circle>
-              <line x1="15" y1="45" x2="20" y2="50"></line>
-              <path d="M48 38v12a3 3 0 1 1-3-3"></path>
-              <path d="M56 34v12a3 3 0 1 1-3-3"></path>
-              <line x1="48" y1="38" x2="56" y2="34"></line>
+          <!-- Large, Clean, Colorful Musical Notation Icon -->
+          <div class="card-icon-box music-large" title="Music Composition & Songwriting">
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+              <!-- Subtle Staff Lines -->
+              <line x1="6" y1="14" x2="42" y2="14" stroke="#d6c2a1" stroke-width="1.2"/>
+              <line x1="6" y1="21" x2="42" y2="21" stroke="#d6c2a1" stroke-width="1.2"/>
+              <line x1="6" y1="28" x2="42" y2="28" stroke="#d6c2a1" stroke-width="1.2"/>
+              <line x1="6" y1="35" x2="42" y2="35" stroke="#d6c2a1" stroke-width="1.2"/>
+              <!-- Colorful Beamed Eighth Notes -->
+              <path d="M18 33V12l17-4v21" stroke="#183629" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 16.5l17-4" stroke="#b8863b" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="14" cy="33" rx="4.5" ry="3.4" transform="rotate(-18 14 33)" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+              <ellipse cx="31" cy="29" rx="4.5" ry="3.4" transform="rotate(-18 31 29)" fill="#254e3c" stroke="#183629" stroke-width="1.5"/>
             </svg>
-            <span>Songwriting, Guitar & Humanities</span>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 0; margin-top: 0.75rem;">
+          <div>
+            <p>
+              <strong>Music & Songwriting:</strong> Proficient in classical and steel-string guitar, bass, and harmonica. I independently compose, record, and publish original folk and alternative music on streaming platforms and perform live at local venues.
+            </p>
+            <a class="btn-sage" href="https://open.spotify.com/artist/0wpDz6PxjlpGFdQ3Rh6TJW?si=XXxlxsn9SLe7e_xyYdnHxA" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+              Listen on Spotify ↗
+            </a>
+          </div>
+          <div>
+            <p>
+              <strong>History, Geopolitics & Literature:</strong> Alongside my Geography and Earth Observation training, I have completed university coursework at USP and the University of Bristol in <em>International Relations Theory</em>, <em>Imperial & Hellenistic Literature</em>, <em>Hebrew Literature</em>, <em>Soviet Literature & Visual Culture</em>, and <em>Poetics & Rhetoric</em>—strengthening my narrative and critical communication skills.
+            </p>
           </div>
         </div>
       </div>
@@ -1140,7 +1251,18 @@
       </div>
 
       <div class="card">
-        <h3>Get in Touch</h3>
+        <div class="card-header-flex">
+          <div>
+            <h3>Get in Touch</h3>
+          </div>
+          <!-- Colorful Mail / Contact Card Icon -->
+          <div class="card-icon-box" title="Direct Academic Contact">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <rect x="4" y="8" width="28" height="20" rx="3" fill="#fef3c7" stroke="#183629" stroke-width="1.7"/>
+              <path d="M5 10l13 10 13-10" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
         <p style="margin-bottom: 1rem;">
           I am currently based in <strong>Salzburg, Austria</strong> (Semester 1) and relocating to <strong>Olomouc, Czechia</strong> in Spring 2027. Feel free to reach out via email or explore my geospatial and creative profiles below:
         </p>
@@ -1190,28 +1312,41 @@
 
   <script>
     const sectionOrder = ['home', 'semester1', 'works', 'roadmap', 'cv', 'contact'];
+    const sectionLabels = {
+      home: '1 / 6: Home & Profile Overview',
+      semester1: '2 / 6: Semester 1 Coursework (PLUS)',
+      works: '3 / 6: Example of Works & Maps',
+      roadmap: '4 / 6: Semesters 2–4 & Master\'s Thesis',
+      cv: '5 / 6: Curriculum Vitae & Creative Pursuits',
+      contact: '6 / 6: Contact'
+    };
+
     let currentSectionId = 'home';
 
     const sections = document.querySelectorAll('.page-section');
     const navButtons = document.querySelectorAll('[data-target]');
     const dropdown = document.getElementById('sectionsDropdown');
     const dropdownToggle = document.getElementById('dropdownToggle');
+    const currentPageLabel = document.getElementById('currentPageLabel');
+    const prevSlideBtn = document.getElementById('prevSlideBtn');
+    const nextSlideBtn = document.getElementById('nextSlideBtn');
 
-    function showSection(targetId) {
-      if (targetId === currentSectionId) {
+    function showSection(targetId, forcedDirection = null) {
+      if (!targetId || targetId === currentSectionId) {
         dropdown.classList.remove('open');
         return;
       }
 
       const oldIndex = sectionOrder.indexOf(currentSectionId);
       const newIndex = sectionOrder.indexOf(targetId);
-      const slideClass = newIndex >= oldIndex ? 'slide-in-right' : 'slide-in-left';
+      const direction = forcedDirection || (newIndex >= oldIndex ? 'right' : 'left');
+      const slideClass = direction === 'right' ? 'slide-in-right' : 'slide-in-left';
 
       sections.forEach(sec => {
         sec.classList.remove('active', 'slide-in-right', 'slide-in-left');
         if (sec.id === targetId) {
           sec.classList.add('active');
-          void sec.offsetWidth; // trigger reflow for smooth restart
+          void sec.offsetWidth;
           sec.classList.add(slideClass);
         }
       });
@@ -1220,9 +1355,24 @@
         btn.classList.toggle('active', btn.dataset.target === targetId);
       });
 
+      document.querySelectorAll('.slide-dot').forEach(dot => {
+        dot.classList.toggle('active', dot.dataset.target === targetId);
+      });
+
+      if (currentPageLabel && sectionLabels[targetId]) {
+        const [num, title] = sectionLabels[targetId].split(': ');
+        currentPageLabel.innerHTML = `<strong>${num}:</strong> ${title}`;
+      }
+
       currentSectionId = targetId;
       dropdown.classList.remove('open');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepSlide(delta) {
+      const idx = sectionOrder.indexOf(currentSectionId);
+      const nextIdx = (idx + delta + sectionOrder.length) % sectionOrder.length;
+      showSection(sectionOrder[nextIdx], delta > 0 ? 'right' : 'left');
     }
 
     navButtons.forEach(btn => {
@@ -1230,6 +1380,34 @@
         showSection(btn.dataset.target);
       });
     });
+
+    prevSlideBtn.addEventListener('click', () => stepSlide(-1));
+    nextSlideBtn.addEventListener('click', () => stepSlide(1));
+
+    // Keyboard Left/Right Arrow Navigation
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') stepSlide(1);
+      if (e.key === 'ArrowLeft') stepSlide(-1);
+    });
+
+    // Touch Swipe Support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const swipeContainer = document.getElementById('swipeContainer');
+
+    swipeContainer.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeContainer.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        stepSlide(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
 
     dropdownToggle.addEventListener('click', (e) => {
       e.stopPropagation();
