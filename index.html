@@ -643,7 +643,7 @@
       box-shadow: 0 4px 16px rgba(24, 54, 41, 0.14);
     }
 
-    /* Interactive VV vs. VH Image Comparison Slider */
+    /* Interactive Image Comparison Slider */
     .compare-container {
       position: relative;
       width: 100%;
@@ -741,6 +741,36 @@
     .compare-badge.right {
       right: 12px;
       background: rgba(146, 98, 32, 0.9);
+    }
+
+    /* Layer Toggle Tabs for Multi-Layer Comparisons (e.g., NDSI vs SWIR) */
+    .layer-toggle-bar {
+      display: inline-flex;
+      background: #e6efe9;
+      border: 1px solid #c6ddd0;
+      border-radius: 999px;
+      padding: 0.22rem;
+      gap: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .layer-toggle-btn {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--forest-dark);
+      background: transparent;
+      border: none;
+      padding: 0.32rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .layer-toggle-btn.active {
+      background: var(--forest-dark);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(24, 54, 41, 0.2);
     }
 
     .compare-controls {
@@ -1347,6 +1377,69 @@
         </div>
       </article>
 
+      <!-- ARTIFACT 6: GEE TEMPORAL CHANGE ANALYSIS (ATACAMA SNOWFALL) -->
+      <article class="card">
+        <div class="card-header-flex">
+          <div>
+            <div class="badge-row">
+              <span class="badge">856.285 Digital Earth: Big Earth Data Concepts</span>
+              <span class="badge badge-ochre">Cloud EO • Google Earth Engine (GEE)</span>
+            </div>
+            <h3>Artifact 6: Cloud-Based Multi-Temporal Snowfall Detection in the Atacama Desert (GEE)</h3>
+          </div>
+          <div class="card-icon-box" title="Cloud Earth Observation & Cryosphere">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <path d="M10 24h16a6 6 0 0 0 .8-11.95A8 8 0 0 0 11.2 10.5 6.5 6.5 0 0 0 10 24z" fill="#e0f2fe" stroke="#183629" stroke-width="1.7" stroke-linejoin="round"/>
+              <line x1="18" y1="15" x2="18" y2="29" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="12" y1="18.5" x2="24" y2="25.5" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="24" y1="18.5" x2="12" y2="25.5" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="meta-bar">
+          <strong>Title:</strong> Sentinel-2 Multi-Temporal Snowfall Analysis on the Chajnantor Plateau / ALMA Observatory (Chile)  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> December 2026  | 
+          <strong>Live Code:</strong> <a href="https://code.earthengine.google.com/8571e908d878e5caa47f1ff6b4f9a1fd" target="_blank" rel="noopener">Open Interactive Google Earth Engine Script ↗</a>
+        </div>
+        <p>
+          Developed for <strong>Digital Earth: Big Earth Data Concepts (856.285)</strong>, this cloud-native Google Earth Engine (GEE) application captures the rare June 2025 snowfall event across the hyper-arid Chajnantor Plateau and ALMA Observatory in Chile's Atacama Desert. Instead of static split-panel views, the script implements an interactive 5-day stepping <code>ui.DateSlider</code> (June 5–30, 2025) paired with dynamic layer switching between the <strong>Normalized Difference Snow Index (NDSI)</strong> and a <strong>SWIR False Color</strong> composite.
+        </p>
+
+        <figure class="work-figure">
+          <div class="layer-toggle-bar" role="group" aria-label="Select Atacama spectral visualization layer">
+            <button type="button" class="layer-toggle-btn active" id="btnAtacamaNdsi" onclick="switchAtacamaLayer('ndsi')">NDSI Snow Index</button>
+            <button type="button" class="layer-toggle-btn" id="btnAtacamaSwir" onclick="switchAtacamaLayer('swir')">SWIR False Color</button>
+          </div>
+
+          <div class="compare-container" id="atacamaCompareSlider" tabindex="0" role="slider" aria-label="Compare Before (June 5) and After (June 30) Atacama snowfall maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <!-- Base (Right) Layer: After (June 30, 2025) -->
+            <img id="atacamaImgRight" src="assets/atacama_ndsi_june30.png" alt="Atacama Desert (Chajnantor Plateau) — NDSI Snow Index, June 30, 2025 (After Snowfall)" />
+            <!-- Clipped (Left) Layer: Before (June 5, 2025) -->
+            <div class="compare-overlay" id="atacamaCompareOverlay">
+              <img id="atacamaImgLeft" src="assets/atacama_ndsi_june5.png" alt="Atacama Desert (Chajnantor Plateau) — NDSI Snow Index, June 5, 2025 (Before Snowfall)" />
+            </div>
+            <span class="compare-badge left">Before • June 5, 2025</span>
+            <span class="compare-badge right">After • June 30, 2025</span>
+            <div class="compare-divider" id="atacamaCompareDivider">
+              <div class="compare-handle" aria-hidden="true">⇄</div>
+            </div>
+          </div>
+
+          <div class="compare-controls">
+            <button type="button" class="zoom-hint" onclick="openLightbox(document.getElementById('atacamaImgLeft'))">🔍 Enlarge June 5 (Before)</button>
+            <button type="button" class="zoom-hint" onclick="openLightbox(document.getElementById('atacamaImgRight'))">🔍 Enlarge June 30 (After)</button>
+            <a class="zoom-hint" href="https://code.earthengine.google.com/8571e908d878e5caa47f1ff6b4f9a1fd" target="_blank" rel="noopener" style="cursor: pointer;">🚀 Launch Live GEE Script ↗</a>
+          </div>
+          <figcaption id="atacamaCaption">Figure: Toggle between <strong>NDSI Snow Index</strong> and <strong>SWIR False Color</strong> above, and drag the slider to compare pre-event (June 5, left) vs. post-snowfall (June 30, right) conditions across the Chajnantor Plateau.</figcaption>
+        </figure>
+
+        <div class="reflection-box">
+          <strong>Critical Reflection:</strong>
+          Implementing a custom <code>ui.DateSlider</code> on cloud-hosted Sentinel-2 collections demonstrated how server-side EO platforms eliminate local data-download bottlenecks while enabling rapid, exploratory temporal queries. Crucially, contrasting both visualization layers exposed a key spectral limitation: while NDSI cleanly highlights snow accumulation, it renders high-altitude lagoons nearly identically to snow because both strongly reflect Green light and absorb Short-Wave Infrared (SWIR). Pairing NDSI with the SWIR False Color composite resolves this ambiguity by leveraging water's strong NIR and Red absorption against snow's high reflectance—reinforcing why multi-layer geovisualization is essential for accurate environmental interpretation.
+        </div>
+      </article>
+
       <div class="flow-nav">
         <button class="flow-btn" data-target="home">← Previous: Home</button>
         <button class="flow-btn" data-target="works">Next: Example of Works →</button>
@@ -1841,11 +1934,11 @@
         });
     })();
 
-    // ==================== VV VS. VH COMPARISON SLIDER ====================
-    (function initSarCompareSlider() {
-      const container = document.getElementById('sarCompareSlider');
-      const overlay = document.getElementById('sarCompareOverlay');
-      const divider = document.getElementById('sarCompareDivider');
+    // ==================== REUSABLE COMPARISON SLIDER HELPER ====================
+    function initCompareSlider(containerId, overlayId, dividerId) {
+      const container = document.getElementById(containerId);
+      const overlay = document.getElementById(overlayId);
+      const divider = document.getElementById(dividerId);
       if (!container || !overlay || !divider) return;
 
       let pct = 50;
@@ -1898,7 +1991,35 @@
           setSliderPosition(pct + 4);
         }
       });
-    })();
+    }
+
+    initCompareSlider('sarCompareSlider', 'sarCompareOverlay', 'sarCompareDivider');
+    initCompareSlider('atacamaCompareSlider', 'atacamaCompareOverlay', 'atacamaCompareDivider');
+
+    // ==================== ATACAMA LAYER SWITCHER (NDSI vs. SWIR) ====================
+    function switchAtacamaLayer(layer) {
+      const leftImg = document.getElementById('atacamaImgLeft');
+      const rightImg = document.getElementById('atacamaImgRight');
+      const btnNdsi = document.getElementById('btnAtacamaNdsi');
+      const btnSwir = document.getElementById('btnAtacamaSwir');
+      if (!leftImg || !rightImg) return;
+
+      if (layer === 'swir') {
+        leftImg.src = 'assets/atacama_swir_june5.png';
+        leftImg.alt = 'Atacama Desert (Chajnantor Plateau) — SWIR False Color, June 5, 2025 (Before Snowfall)';
+        rightImg.src = 'assets/atacama_swir_june30.png';
+        rightImg.alt = 'Atacama Desert (Chajnantor Plateau) — SWIR False Color, June 30, 2025 (After Snowfall)';
+        btnSwir.classList.add('active');
+        btnNdsi.classList.remove('active');
+      } else {
+        leftImg.src = 'assets/atacama_ndsi_june5.png';
+        leftImg.alt = 'Atacama Desert (Chajnantor Plateau) — NDSI Snow Index, June 5, 2025 (Before Snowfall)';
+        rightImg.src = 'assets/atacama_ndsi_june30.png';
+        rightImg.alt = 'Atacama Desert (Chajnantor Plateau) — NDSI Snow Index, June 30, 2025 (After Snowfall)';
+        btnNdsi.classList.add('active');
+        btnSwir.classList.remove('active');
+      }
+    }
 
     // ==================== NAVIGATION & LIGHTBOX ====================
     const sectionOrder = ['home', 'semester1', 'works', 'roadmap', 'cv', 'contact'];
@@ -2013,12 +2134,12 @@
       }
       if (lightboxModal.classList.contains('open')) return;
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-      if (document.activeElement && document.activeElement.id === 'sarCompareSlider') return;
+      if (document.activeElement && document.activeElement.classList.contains('compare-container')) return;
       if (e.key === 'ArrowRight') stepSlide(1);
       if (e.key === 'ArrowLeft') stepSlide(-1);
     });
 
-    // Touch Swipe Support (ignores drag inside comparison slider)
+    // Touch Swipe Support (ignores drag inside comparison sliders)
     let touchStartX = 0;
     let touchStartY = 0;
     let ignoreSwipe = false;
