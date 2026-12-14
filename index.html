@@ -643,6 +643,115 @@
       box-shadow: 0 4px 16px rgba(24, 54, 41, 0.14);
     }
 
+    /* Interactive VV vs. VH Image Comparison Slider */
+    .compare-container {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 6px;
+      user-select: none;
+      touch-action: pan-y;
+      background: #10241b;
+      box-shadow: 0 2px 10px rgba(24, 54, 41, 0.1);
+    }
+
+    .compare-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .compare-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0 50% 0 0);
+      pointer-events: none;
+    }
+
+    .compare-overlay img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: auto;
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.55);
+      transform: translateX(-50%);
+      cursor: ew-resize;
+      z-index: 5;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--forest-dark);
+      border: 2.5px solid #ffffff;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .compare-divider:hover .compare-handle,
+    .compare-container.dragging .compare-handle {
+      background: var(--ochre);
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .compare-badge {
+      position: absolute;
+      top: 12px;
+      z-index: 4;
+      background: rgba(24, 54, 41, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .compare-badge.left { left: 12px; }
+    .compare-badge.right {
+      right: 12px;
+      background: rgba(146, 98, 32, 0.9);
+    }
+
+    .compare-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.55rem;
+    }
+
     .zoom-hint {
       display: inline-block;
       margin-top: 0.45rem;
@@ -653,6 +762,16 @@
       padding: 0.18rem 0.6rem;
       border-radius: 999px;
       cursor: zoom-in;
+      border: none;
+      font-family: var(--font-body);
+    }
+
+    .compare-controls .zoom-hint {
+      margin-top: 0;
+    }
+
+    .zoom-hint:hover {
+      background: #d5e5dc;
     }
 
     .work-figure figcaption {
@@ -967,7 +1086,7 @@
           <ul class="clean-list">
             <li><strong>Year 1 (Semesters 1 & 2, 2026/27) — Salzburg, Austria:</strong> Core foundations in Digital Earth, Big Earth Data, Remote Sensing, Spatial Simulation, and Geoinformatics at <em>Paris Lodron Universität Salzburg (Z_GIS)</em>, followed by a skills-based summer work placement in Summer 2027.</li>
             <li><strong>Year 2 — Semester 3 (Autumn 2027) — Olomouc, Czechia:</strong> Specialization in GeoVisualisation, Cartography, and Geocommunication at <em>Palacký University Olomouc (UPOL)</em>.</li>
-            <li><strong>Year 2 — Semester 4 (Spring 2028):</strong> Master's Thesis research and final defence (30 ECTS).</li>
+            <li><strong>Year 2 — Semester 4 (Spring 2028):</strong> Master's Thesis research and final defence (21 ECTS).</li>
           </ul>
           <p style="margin-top: 0.9rem;">
             <strong>Occupational Profile Link (SpaceSUITE / EO4GEO):</strong><br />
@@ -1032,9 +1151,9 @@
           </div>
         </div>
         <div class="meta-bar">
-          <strong>Title:</strong> Geospatial & Earth Observation Analyst, specializing in Environmental Hazards (EQF 6)  | 
-          <strong>Author:</strong> Max Levin  | 
-          <strong>Date:</strong> November 2026  | 
+          <strong>Title:</strong> Geospatial & Earth Observation Analyst, specializing in Environmental Hazards (EQF 6)  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> November 2026  | 
           <strong>Live Profile:</strong> <a href="https://spacesuite-occupational-profile-tool.web.app/profile/YjrkTAEWm0VYKp1nvdr5" target="_blank" rel="noopener">SpaceSUITE Occupational Profile Tool ↗</a>
         </div>
         <p>
@@ -1069,9 +1188,9 @@
           </div>
         </div>
         <div class="meta-bar">
-          <strong>Title:</strong> Dynamic Ecological & Land-Use Agent-Based Simulations (NewSavannah, RunRun & Vierkaser Models)  | 
-          <strong>Author:</strong> Max Levin  | 
-          <strong>Date:</strong> November–December 2026  | 
+          <strong>Title:</strong> Dynamic Ecological & Land-Use Agent-Based Simulations (NewSavannah, RunRun & Vierkaser Models)  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> November–December 2026  | 
           <strong>Tools:</strong> GAMA Platform (GAML), Git
         </div>
         <figure class="work-figure">
@@ -1114,9 +1233,9 @@
           </div>
         </div>
         <div class="meta-bar">
-          <strong>Core Focus:</strong> Analysis-Ready Data (ARD), Earth Observation Data Cubes, Spectral Indices & GEOBIA  | 
-          <strong>Author:</strong> Max Levin  | 
-          <strong>Date:</strong> December 2026  | 
+          <strong>Core Focus:</strong> Analysis-Ready Data (ARD), Earth Observation Data Cubes, Spectral Indices & GEOBIA  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> December 2026  | 
           <strong>Tools:</strong> Sentinel-2 ARD, eCognition (OBIA), QGIS
         </div>
         <p>
@@ -1157,9 +1276,9 @@
           </div>
         </div>
         <div class="meta-bar">
-          <strong>Title:</strong> Conceptual Spatial Database & Service Design and Practical Programming Exercises  | 
-          <strong>Author:</strong> Max Levin  | 
-          <strong>Date:</strong> December 2026  | 
+          <strong>Title:</strong> Conceptual Spatial Database & Service Design and Practical Programming Exercises  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> December 2026  | 
           <strong>Focus:</strong> Relational & Spatial Data Models, OGC Service Concepts, Python & Git Workflows
         </div>
         <p>
@@ -1168,6 +1287,63 @@
         <div class="reflection-box">
           <strong>Critical Reflection:</strong>
           Strengthening my conceptual understanding of how spatial data models are organized—alongside building disciplined, hands-on programming habits—bridged a critical gap between running standalone GIS tools and understanding the underlying architecture of spatial databases and software applications.
+        </div>
+      </article>
+
+      <!-- ARTIFACT 5: SENTINEL-1 SAR HAZARD MAPPING (VV vs. VH SLIDER) -->
+      <article class="card">
+        <div class="card-header-flex">
+          <div>
+            <div class="badge-row">
+              <span class="badge">856.231 Advanced Remote Sensing</span>
+              <span class="badge badge-ochre">SAR Hazard Mapping • Sentinel-1 VV vs. VH</span>
+            </div>
+            <h3>Artifact 5: Sentinel-1 SAR Wildfire Burn Severity Mapping in the Pantanal</h3>
+          </div>
+          <div class="card-icon-box ochre" title="Synthetic Aperture Radar (SAR) Dual-Polarization">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <path d="M9 25 A 12 12 0 0 1 25 9" stroke="#183629" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 22 A 8 8 0 0 1 22 12" stroke="#b8863b" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="10" cy="26" r="2.5" fill="#d97706" stroke="#78350f" stroke-width="1.3"/>
+              <path d="M19 26c2-3 4-5 7-6-1 3-1 6 1 8-3 1-6 0-8-2z" fill="#dc2626" fill-opacity="0.85"/>
+            </svg>
+          </div>
+        </div>
+        <div class="meta-bar">
+          <strong>Title:</strong> Multi-Temporal Sentinel-1 C-Band SAR Wildfire Burn Severity Analysis (Pantanal Wetland, Brazil)  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> December 2026  | 
+          <strong>Tools:</strong> ESA SNAP, ArcGIS Pro, Sentinel-1 GRD (VV & VH Polarizations)
+        </div>
+        <p>
+          Developed for the <strong>Advanced Remote Sensing (856.231)</strong> hazard mapping module, this study evaluates wildfire burn severity across the Brazilian Pantanal using dual-polarized Sentinel-1 C-band Synthetic Aperture Radar (SAR) imagery. Because active microwave sensing penetrates dense smoke plumes and cloud cover, pre- and post-fire backscatter differences ($\Delta\sigma^0$) in <strong>VV (vertical-vertical)</strong> and <strong>VH (vertical-horizontal)</strong> polarizations isolate structural vegetation loss and surface moisture changes across flooded wetlands and savanna mosaics.
+        </p>
+
+        <figure class="work-figure">
+          <div class="compare-container" id="sarCompareSlider" tabindex="0" role="slider" aria-label="Compare VV and VH SAR burn severity maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <!-- Base (Right) Layer: VH Polarization -->
+            <img id="sarImgRight" src="assets/pantanal_sar_vh.jpg" alt="Pantanal Sentinel-1 SAR Wildfire Burn Severity Map — VH Polarization" />
+            <!-- Clipped (Left) Layer: VV Polarization -->
+            <div class="compare-overlay" id="sarCompareOverlay">
+              <img id="sarImgLeft" src="assets/pantanal_sar_vv.jpg" alt="Pantanal Sentinel-1 SAR Wildfire Burn Severity Map — VV Polarization" />
+            </div>
+            <span class="compare-badge left">VV Polarization</span>
+            <span class="compare-badge right">VH Polarization</span>
+            <div class="compare-divider" id="sarCompareDivider">
+              <div class="compare-handle" aria-hidden="true">⇄</div>
+            </div>
+          </div>
+
+          <div class="compare-controls">
+            <button type="button" class="zoom-hint" onclick="openLightbox(document.getElementById('sarImgLeft'))">🔍 Enlarge VV Map</button>
+            <button type="button" class="zoom-hint" onclick="openLightbox(document.getElementById('sarImgRight'))">🔍 Enlarge VH Map</button>
+          </div>
+          <figcaption>Figure: Drag the slider (or use ← / → arrow keys) to compare Sentinel-1 <strong>VV</strong> (co-polarized, left) vs. <strong>VH</strong> (cross-polarized, right) wildfire burn severity mapping across the Pantanal.</figcaption>
+        </figure>
+
+        <div class="reflection-box">
+          <strong>Critical Reflection:</strong>
+          Comparing VV and VH backscatter side by side highlighted how polarization geometry governs radar sensitivity in wetland fire regimes: cross-polarized <strong>VH</strong> backscatter responds strongly to volume scattering loss from burned woody canopies and reedbeds, whereas co-polarized <strong>VV</strong> is more sensitive to double-bounce and surface roughness changes over inundated floodplains. Integrating radar preprocessing in ESA SNAP with cartographic layout refinement in ArcGIS Pro reinforced how interactive visual comparison makes subtle polarization trade-offs immediately legible.
         </div>
       </article>
 
@@ -1189,9 +1365,9 @@
         <div class="badge-row"><span class="badge">Geostatistics & Climatology • ArcGIS Pro</span></div>
         <h3>1. Ordinary Kriging Annual Accumulated Rainfall Interpolation</h3>
         <div class="meta-bar">
-          <strong>Title:</strong> Interpolação Ordinary Kriging Acumulado Anual (Pindaré River Basin)  | 
-          <strong>Author:</strong> Max Levin  | 
-          <strong>Date:</strong> 2025  | 
+          <strong>Title:</strong> Interpolação Ordinary Kriging Acumulado Anual (Pindaré River Basin)  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> 2025  | 
           <strong>Data Sources:</strong> 17 Pluviometric Weather Stations; Esri World Imagery (ESRI, 2025)
         </div>
         <figure class="work-figure">
@@ -1209,8 +1385,8 @@
         <div class="badge-row"><span class="badge">Hydrological Terrain Modelling • ALOS PALSAR DEM (12.5 m)</span></div>
         <h3>2. Topographic Wetness Index (TWI) & Channel Proximity Analysis</h3>
         <div class="meta-bar">
-          <strong>Title:</strong> Spatial Distribution of TWI along a 41 km Section of the Carajás Railway (Buriticupu – Bom Jardim, MA)  | 
-          <strong>Author:</strong> Silva, F. P., Levin, M., et al.  | 
+          <strong>Title:</strong> Spatial Distribution of TWI along a 41 km Section of the Carajás Railway (Buriticupu – Bom Jardim, MA)  | 
+          <strong>Author:</strong> Silva, F. P., Levin, M., et al.  | 
           <strong>Published:</strong> XV Simpósio Nacional de Geomorfologia (SINAGEO, 2025)
         </div>
         <figure class="work-figure">
@@ -1231,9 +1407,9 @@
         <div class="badge-row"><span class="badge">Optical Remote Sensing • CBERS-4A</span></div>
         <h3>3. Normalized Difference Wetness Index (NDWI) & Landslide Area Distribution</h3>
         <div class="meta-bar">
-          <strong>Title:</strong> NDWI Class Contribution to Total Corridor Area vs. Mapped Landslide Area  | 
-          <strong>Author:</strong> Max Levin  | 
-          <strong>Date:</strong> 2025  | 
+          <strong>Title:</strong> NDWI Class Contribution to Total Corridor Area vs. Mapped Landslide Area  | 
+          <strong>Author:</strong> Max Levin  | 
+          <strong>Date:</strong> 2025  | 
           <strong>Sensor:</strong> CBERS-4A (Green & NIR Bands)
         </div>
         <figure class="work-figure">
@@ -1251,8 +1427,8 @@
         <div class="badge-row"><span class="badge badge-ochre">Machine Learning & Geohazard Cartography • R + ArcGIS Pro</span></div>
         <h3>4. Random Forest Landslide Susceptibility Mapping & ROC Validation</h3>
         <div class="meta-bar">
-          <strong>Title:</strong> Landslide Susceptibility Map along the Carajás Railway (km 375–411)  | 
-          <strong>Author:</strong> Silva, F. P., Levin, M., Fiscina, L. F. G., Vitelli, G., & Futai, M. M.  | 
+          <strong>Title:</strong> Landslide Susceptibility Map along the Carajás Railway (km 375–411)  | 
+          <strong>Author:</strong> Silva, F. P., Levin, M., Fiscina, L. F. G., Vitelli, G., & Futai, M. M.  | 
           <strong>Published:</strong> IX Conferência Brasileira sobre Estabilidade de Encostas (COBRAE, 2025)
         </div>
         <figure class="work-figure">
@@ -1286,7 +1462,7 @@
           <div class="badge-row"><span class="badge">Year 1 (Semesters 1 & 2) • 2026/27</span></div>
           <h3>Paris Lodron Universität Salzburg (PLUS) & Summer Internship</h3>
           <p>
-            Completing the core Year 1 modules (42 ECTS), Blended Intensive Programme II (<code>BIP.005</code>, 3 ECTS), and foundational electives (8 ECTS) in Salzburg, followed by a compulsory <strong>8-week skills-based internship (12 ECTS)</strong> in Summer 2027.
+            Completing the core Year 1 modules (42 ECTS), Short Intensive Programmes (<code>651_SIP</code>, 9 ECTS), and PLUS electives (6 ECTS), followed by a compulsory <strong>8-week skills-based internship (12 ECTS)</strong> in Summer 2027.
           </p>
         </div>
 
@@ -1294,7 +1470,7 @@
           <div class="badge-row"><span class="badge">Year 2 — Semester 3 • Autumn 2027</span></div>
           <h3>Palacký University Olomouc (UPOL)</h3>
           <p>
-            Relocating to Olomouc, Czechia, for the <strong>GeoVisualisation and Geocommunication</strong> specialization track (21 ECTS) plus 6 ECTS of specialization electives—covering thematic cartography, interactive web/3D geovisualization, usability evaluation, and spatial decision support.
+            Relocating to Olomouc, Czechia, for the <strong>GeoVisualisation and Geocommunication</strong> specialization track (24 ECTS compulsory, including Web Cartography) plus 6 ECTS of specialization electives—covering thematic cartography, interactive web/3D geovisualization, usability evaluation, and spatial decision support.
           </p>
         </div>
       </div>
@@ -1306,7 +1482,7 @@
               <span class="badge badge-ochre">Year 2 — Semester 4 • Spring 2028</span>
               <span class="badge">Status: Still Being Thought Up</span>
             </div>
-            <h3>Master's Thesis (30 ECTS)</h3>
+            <h3>Master's Thesis & Exam (21 ECTS)</h3>
           </div>
           <div class="card-icon-box ochre" title="Research Ideation">
             <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
@@ -1390,7 +1566,7 @@
             </div>
           </div>
           <ul class="clean-list">
-            <li><strong>GIS & Remote Sensing:</strong> ArcGIS Pro, QGIS, eCognition (GEOBIA), Google Earth Engine / Climate Engine, ALOS PALSAR, CBERS-4A, Sentinel-2, CHIRPS.</li>
+            <li><strong>GIS & Remote Sensing:</strong> ArcGIS Pro, QGIS, ESA SNAP (Sentinel-1 SAR), eCognition (GEOBIA), Google Earth Engine / Climate Engine, ALOS PALSAR, CBERS-4A, Sentinel-2, CHIRPS.</li>
             <li><strong>Programming & Data Modelling:</strong> R (Random Forest, statistical & ROC validation), Python, GAMA/GAML spatial simulation, conceptual spatial database & service modeling, Git.</li>
             <li><strong>Languages:</strong> Portuguese (Native), English (Fluent), German (Beginner – A1/A2).</li>
           </ul>
@@ -1450,7 +1626,7 @@
       <div class="card">
         <h3>Good Academic Practice & AI Disclosure</h3>
         <p>
-          In accordance with the <em>CDE ePortfolio Regulations</em> and the University of Salzburg guidelines on good academic practice, all cartographic products, statistical analyses, and written reflections in this portfolio represent my original work, with co-authors and data sources explicitly cited. Generative AI (Google Gemini) was used solely as a coding assistant to scaffold the responsive HTML/CSS layout of this website; all biographical data, project descriptions, maps, and critical reflections were authored and verified by Max Levin.
+          In accordance with the <em>CDE ePortfolio Regulations</em> and the University of Salzburg guidelines on good academic practice, all cartographic products, statistical analyses, and written reflections in this portfolio represent my original work, with co-authors and data sources explicitly cited. Generative AI (Google Gemini) was used solely as a coding assistant to scaffold the responsive HTML/CSS/JS layout of this website; all biographical data, project descriptions, maps, and critical reflections were authored and verified by Max Levin.
         </p>
       </div>
 
@@ -1566,7 +1742,6 @@
       merge.append('feMergeNode').attr('in', 'blur');
       merge.append('feMergeNode').attr('in', 'SourceGraphic');
 
-      // Sphere & Graticule
       svg.append('path')
         .datum({ type: 'Sphere' })
         .attr('d', path)
@@ -1593,7 +1768,6 @@
       ];
 
       function drawRoutesAndNodes() {
-        // Past/Active Great-Circle Arcs
         const completedLines = [
           { type: 'LineString', coordinates: [cities[0].coords, cities[1].coords] },
           { type: 'LineString', coordinates: [cities[1].coords, cities[2].coords] }
@@ -1611,7 +1785,6 @@
           .attr('stroke-opacity', 0.88)
           .attr('filter', 'url(#cityGlow)');
 
-        // Future Dashed Arc (Salzburg -> Olomouc)
         routeLayer.append('path')
           .datum({ type: 'LineString', coordinates: [cities[2].coords, cities[3].coords] })
           .attr('d', path)
@@ -1621,7 +1794,6 @@
           .attr('stroke-dasharray', '2.5, 2.5')
           .attr('stroke-opacity', 0.9);
 
-        // City Nodes & Unclipped Labels
         cities.forEach(c => {
           const pt = projection(c.coords);
           if (!pt) return;
@@ -1667,6 +1839,65 @@
         .catch(() => {
           drawRoutesAndNodes();
         });
+    })();
+
+    // ==================== VV VS. VH COMPARISON SLIDER ====================
+    (function initSarCompareSlider() {
+      const container = document.getElementById('sarCompareSlider');
+      const overlay = document.getElementById('sarCompareOverlay');
+      const divider = document.getElementById('sarCompareDivider');
+      if (!container || !overlay || !divider) return;
+
+      let pct = 50;
+      let isDragging = false;
+
+      function setSliderPosition(nextPct) {
+        pct = Math.max(2, Math.min(98, nextPct));
+        overlay.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        divider.style.left = `${pct}%`;
+        container.setAttribute('aria-valuenow', Math.round(pct));
+      }
+
+      function updateFromClientX(clientX) {
+        const rect = container.getBoundingClientRect();
+        if (!rect.width) return;
+        const relX = clientX - rect.left;
+        setSliderPosition((relX / rect.width) * 100);
+      }
+
+      container.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        container.classList.add('dragging');
+        container.setPointerCapture(e.pointerId);
+        updateFromClientX(e.clientX);
+      });
+
+      container.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      function stopDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        container.classList.remove('dragging');
+        if (e && e.pointerId !== undefined && container.hasPointerCapture(e.pointerId)) {
+          container.releasePointerCapture(e.pointerId);
+        }
+      }
+
+      container.addEventListener('pointerup', stopDrag);
+      container.addEventListener('pointercancel', stopDrag);
+
+      container.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.stopPropagation();
+          setSliderPosition(pct - 4);
+        } else if (e.key === 'ArrowRight') {
+          e.stopPropagation();
+          setSliderPosition(pct + 4);
+        }
+      });
     })();
 
     // ==================== NAVIGATION & LIGHTBOX ====================
@@ -1756,7 +1987,7 @@
       lightboxImg.alt = imgEl.alt;
       const figure = imgEl.closest('figure');
       const captionEl = figure ? figure.querySelector('figcaption') : null;
-      lightboxCaption.textContent = captionEl ? captionEl.textContent : imgEl.alt;
+      lightboxCaption.textContent = imgEl.alt || (captionEl ? captionEl.textContent : '');
       lightboxModal.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -1766,7 +1997,7 @@
       document.body.style.overflow = '';
     }
 
-    document.querySelectorAll('.work-figure img').forEach(img => {
+    document.querySelectorAll('.work-figure img:not(.compare-container img)').forEach(img => {
       img.addEventListener('click', () => openLightbox(img));
     });
 
@@ -1782,22 +2013,25 @@
       }
       if (lightboxModal.classList.contains('open')) return;
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (document.activeElement && document.activeElement.id === 'sarCompareSlider') return;
       if (e.key === 'ArrowRight') stepSlide(1);
       if (e.key === 'ArrowLeft') stepSlide(-1);
     });
 
-    // Touch Swipe Support
+    // Touch Swipe Support (ignores drag inside comparison slider)
     let touchStartX = 0;
     let touchStartY = 0;
+    let ignoreSwipe = false;
     const swipeContainer = document.getElementById('swipeContainer');
 
     swipeContainer.addEventListener('touchstart', (e) => {
+      ignoreSwipe = Boolean(e.target.closest('.compare-container'));
       touchStartX = e.changedTouches[0].screenX;
       touchStartY = e.changedTouches[0].screenY;
     }, { passive: true });
 
     swipeContainer.addEventListener('touchend', (e) => {
-      if (lightboxModal.classList.contains('open')) return;
+      if (ignoreSwipe || lightboxModal.classList.contains('open')) return;
       const dx = e.changedTouches[0].screenX - touchStartX;
       const dy = e.changedTouches[0].screenY - touchStartY;
       if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
